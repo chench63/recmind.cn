@@ -28,7 +28,47 @@
 	<meta name="theme-color" content="#0079b2">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
-        body { font-family: Arial; }
+        body {
+            --page-gutter: 28px;
+            --section-gap: 28px;
+            --nav-offset: 72px;
+            font-family: Arial;
+        }
+
+        #wrapper, #main-nav {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-inline: var(--page-gutter);
+        }
+
+        #wrapper { position: static; }
+        #content { margin-top: 0; padding: var(--section-gap) 0 0; }
+        #main-content { scroll-margin-top: var(--nav-offset); }
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #056b98;
+        }
+
+        #main-nav { display: flex; flex-wrap: wrap; gap: 0 30px; }
+        #main-nav .main-nav-link {
+            display: flex;
+            align-items: center;
+            min-height: 52px;
+            padding: 0;
+            line-height: 1.4;
+            color: #fff;
+            opacity: 1;
+            text-decoration: none;
+            transition: box-shadow 150ms;
+        }
+
+        #main-nav .main-nav-link:hover,
+        #main-nav .main-nav-link.active { box-shadow: inset 0 -3px #b8ebf4; }
+        #main-nav .main-nav-link:focus-visible { outline: 2px solid white; outline-offset: -2px; }
 
                 .intro-header {
                     display: flex;
@@ -46,6 +86,8 @@
                     width: auto;
                     padding: 0;
                 }
+
+                #person_intro #name { margin-top: 0; }
 
                 .skip-link {
                     position: absolute;
@@ -70,14 +112,29 @@
 
                 #about,
                 #publication,
+                #books,
                 #awards {
                     border-top: 1px solid #e6e6e6;
-                    margin-top: 18px;
-                    padding-top: 12px;
+                    margin-top: var(--section-gap);
+                    padding-top: 18px;
+                    scroll-margin-top: var(--nav-offset);
+                }
+
+                #content h3:not(#books) { margin-top: 0; }
+                #about p { line-height: 1.65; padding-bottom: 0; }
+
+                .contact-links {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 4px 16px;
+                    margin: 10px 0;
+                    padding: 0;
                 }
 
                 .contact-links a {
-                    margin-right: 12px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
                     white-space: nowrap;
                 }
 
@@ -85,25 +142,6 @@
                     margin-top: 6px;
                     font-size: 14px;
                     color: #333;
-                }
-
-                .books-heading {
-                    border-top: 1px solid #e6e6e6;
-                    margin-top: 18px;
-                    padding-top: 12px;
-                    margin-bottom: 6px;
-                }
-
-                #about,
-                #publication,
-                #awards,
-                .books-heading {
-                    scroll-margin-top: 70px;
-                }
-
-                #main-nav .main-nav-link.active {
-                    opacity: 1;
-                    color: #1094e8;
                 }
 
                 #publication .tabcontent li a:hover {
@@ -165,58 +203,68 @@
                 }
 
                 .pub-controls {
-                    display: flex;
-                    flex-wrap: wrap;
-                    align-items: center;
-                    gap: 5px;
-                    margin: 8px 0 8px;
-                    color: #555;
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) 128px minmax(0, 28%);
+                    gap: 6px 16px;
+                    margin-top: 16px;
+                    color: #435762;
                 }
 
                 .pub-controls label {
-                    font-size: 12px;
+                    display: grid;
+                    min-width: 0;
+                    gap: 5px;
+                    font-size: 13px;
                     font-weight: 600;
                     margin-bottom: 0;
                 }
 
                 .pub-controls select,
-                .pub-controls input,
-                .pub-controls button {
-                    height: 26px;
-                    border: 1px solid #d9d9d9;
+                .pub-controls input {
+                    box-sizing: border-box;
+                    width: 100%;
+                    min-width: 0;
+                    height: 36px;
+                    border: 1px solid #c6d2d9;
                     border-radius: 4px;
-                    padding: 0 7px;
+                    padding: 0 10px;
                     background: #fff;
-                    font-size: 12px;
+                    color: #253740;
+                    font-size: 14px;
+                    font-weight: 400;
+                    text-overflow: ellipsis;
                 }
 
-                .pub-controls button {
+                .pub-filter-status {
+                    grid-column: 1 / -1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+                    min-height: 34px;
+                }
+
+                .pub-filter-reset {
+                    background: none;
+                    border: 0;
+                    padding: 6px;
+                    color: #027095;
+                    font-weight: 600;
                     cursor: pointer;
                 }
 
-                .pub-controls button:hover {
-                    background: #f3f4f6;
-                }
-
-                .pub-filter-reset.is-hidden {
-                    display: none;
-                }
-
-                .pub-search {
-                    min-width: 220px;
-                    flex: 1 1 220px;
-                }
+                .pub-filter-reset:hover { text-decoration: underline; }
+                .pub-filter-reset.is-hidden { display: none; }
 
                 .pub-result {
-                    font-size: 12px;
-                    color: #555;
-                    flex-basis: 100%;
-                    margin-top: 2px;
+                    font-size: 13px;
+                    color: #5b6d78;
+                    overflow-wrap: anywhere;
                 }
 
                 #publication .tabcontent li.pub-entry {
                     list-style: none;
-                    padding: 13px 0;
+                    padding: 16px 0;
                     line-height: 1.55;
                     overflow-wrap: anywhere;
                 }
@@ -234,11 +282,12 @@
                 .pub-authors strong { color: #192d38; }
                 .pub-summary {
                     margin: 6px 0 0;
-                    padding: 0 0 0 10px;
-                    border-left: 2px solid #b5d9d1;
-                    color: #34494d;
+                    padding: 0;
+                    color: #5f6368;
                     font-size: 14px;
+                    font-style: italic;
                 }
+                .pub-summary strong { color: #38434b; font-weight: 600; font-style: inherit; }
                 .pub-meta { display: inline; color: #465660; font-size: 13px; }
                 .pub-meta span:not(:empty), .pub-meta em, #publication .pub-meta a {
                     font-weight: 700;
@@ -310,68 +359,72 @@
                 }
 
                 @media (max-width: 768px) {
-                    .pub-result {
-                        width: 100%;
-                    }
+                    .pub-controls { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px 12px; }
+                    .pub-controls label[for="pub-search"] { grid-column: 1 / -1; }
+                    .pub-controls input, .pub-controls select { height: 42px; font-size: 16px; }
                 }
 
-		/* Style the tab */
-		.tab {
-		  overflow: hidden;
-		  border: none;
-		  background-color: #f1f1f1;
-		  height: 42px;
-		}
+                .tab {
+                        display: flex;
+                        flex-wrap: wrap;
+                        column-gap: 24px;
+                        box-shadow: inset 0 -1px #d6e0e6;
+                }
+                .tablinks {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 6px;
+                        min-height: 44px;
+                        padding: 9px 0;
+                        border: 0;
+                        border-bottom: 3px solid transparent;
+                        background: transparent;
+                        color: #526470;
+                        font-size: 14px;
+                        font-weight: 600;
+                        line-height: 1.4;
+                        cursor: pointer;
+                        transition: color 150ms, border-color 150ms;
+                }
+                .tablinks:hover { color: #075b80; border-bottom-color: #9bc8da; }
+                .tablinks.active { color: #075b80; border-bottom-color: #027095; }
+                .tab-count { font-size: 12px; font-weight: 400; color: #607481; }
+                .tabcontent { display: none; }
+                #publication .tabcontent > ul { margin: 0; padding: 0; list-style: none; }
 
-		/* Style the buttons inside the tab */
-		.tab button {
-		  background-color: inherit;
-		  float: left;
-		  border: 1px solid #ccc;
-		  outline: none;
-		  cursor: pointer;
-		  padding: 12px 12px;
-		  transition: 0.3s;
-		  font-size: 14px;
-		}
-
-		/* Change background color of buttons on hover */
-		.tab button:hover {
-		  background-color: #ddd;
-		}
-
-		/* Create an active/current tablink class */
-		.tab button.active {
-		  background-color: #ccc;
-		}
-
-		/* Style the tab content */
-		.tabcontent {
-		  display: none;
-		  padding: 6px 12px;
-		  border: 1px solid #ccc;
-		  border-top: none;
-		}
-
-        @media (max-width: 1060px) {
-            #wrapper { left: 0; right: 0; width: auto; max-width: 900px; margin: auto; }
-            #publication .tab { height: auto; display: flex; flex-wrap: wrap; }
-            #publication .tab button { flex: 1 1 auto; }
+                @media (max-width: 820px) {
+                        .tab { column-gap: 0; }
+                        .tablinks { flex: 1 1 50%; min-width: 0; gap: 4px; font-size: 13px; text-wrap: balance; }
+                    .tablinks:first-child { flex-basis: 28%; }
+                    .tablinks:nth-child(2) { flex-basis: 22%; }
         }
         @media (max-width: 768px) {
-            #publication .pub-resources { display: flex; margin: 4px 0 0; }
-            #publication .pub-search { min-width: 0; }
+            body { --page-gutter: 16px; --section-gap: 20px; --nav-offset: 12px; }
+            .site-header { position: static; }
+            #main-nav { justify-content: space-between; column-gap: 6px; }
+            #main-nav .main-nav-link { min-height: 44px; font-size: 13px; }
+            #publication .tabcontent:not(#selected) .pub-resources { display: flex; margin: 4px 0 0; }
+        }
+        @media (max-width: 560px) {
+            .intro-header { display: flow-root; }
+            .intro-header #head_photo { float: left; width: 88px; height: auto; margin: 0 14px 10px 0; }
+            #person_intro #name { font-size: 22px; }
+            .contact-links { clear: both; padding-top: 8px; line-height: 1.9; }
+            .research-interests { line-height: 1.8; margin-bottom: 0; }
+        }
+        @media (max-width: 480px) {
+            .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
     </style>
 </head>
 
-<body>
+<body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- navigation -->
-    <div class="navbar navbar-fixed-top">
-        <div class="container">
+    <header class="site-header">
             <nav id="main-nav" aria-label="Primary">
-                <a class="main-nav-link" href="/">Home</a>
+                <a class="main-nav-link" href="#top">Home</a>
                 <a class="main-nav-link" href="#about">About</a>
 				<!--a class="main-nav-link" href="http://recmind.cn/#research">Research Interests</a-->
                 <a class="main-nav-link" href="#books">Books</a>
@@ -379,8 +432,7 @@
                 <!--a class="main-nav-link" href="http://recmind.cn/#work">Working</a-->
                 <a class="main-nav-link" href="#awards">Awards</a>
             </nav>
-        </div>
-    </div>
+    </header>
     <!-- content -->
     <main id="main-content">
     <div id="wrapper">
@@ -396,12 +448,12 @@
                 <p class="contact-links">
                     <!--Advisors: <a href="http://www.cs.fudan.edu.cn/en/?page_id=2089">Ning Gu</a> and <a href="http://ecee.colorado.edu/~shangl/">Li Shang</a>
                     <br>-->
-                    <i class="fas fa-inbox"></i> <a href="mailto:dongshengli@fudan.edu.cn">Email</a>
+                    <a href="mailto:dongshengli@fudan.edu.cn"><i class="fas fa-inbox" aria-hidden="true"></i>Email</a>
                     <!--<i class="fab fa-github"></i> <a href="https://github.com/ldscc/">Github</a>
 					<br>-->
-					<i class="fab fa-researchgate"></i> <a href="https://www.researchgate.net/profile/Dongsheng_Li7">ResearchGate</a>
-					<i class="fab fa-google"></i> <a href="https://scholar.google.com/citations?user=VNg5rA8AAAAJ&hl=zh-CN">GoogleScholar</a>
-					<i class="fab fa-orcid"></i> <a href="https://orcid.org/0000-0003-3103-8442">ORCID</a>
+                    <a href="https://www.researchgate.net/profile/Dongsheng_Li7"><i class="fab fa-researchgate" aria-hidden="true"></i>ResearchGate</a>
+                    <a href="https://scholar.google.com/citations?user=VNg5rA8AAAAJ&hl=zh-CN"><i class="fab fa-google" aria-hidden="true"></i>GoogleScholar</a>
+                    <a href="https://orcid.org/0000-0003-3103-8442"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a>
                 </p>
 				<p class="research-interests"><strong>Research interests:</strong>
 					<span class="ri-items">
@@ -420,15 +472,16 @@
 			<a name="abt"></a>
             <div id="about">
                 <!--h3>About</h3-->
-				<br/>
-				<p style="text-align:justify; text-justify:inter-ideograph;">
+				<p>
 				Dongsheng Li is currently a principal research manager with Microsoft Research Asia (MSRA), Shanghai, China, leading the <a href="http://ai-ml.cn/">MSRA Shanghai AI/ML Group</a>. 
 				Meanwhile, he is an adjunct professor with School of Computer Science, Fudan University, Shanghai, China.
 				Before joining MSRA Shanghai, he worked as a research staff member (RSM) with IBM Research - China, Shanghai, China. He obtained Ph.D. from School of Computer Science, Fudan University in 2012, and B.E. from Department of Computer Science and Technology, University of Science and Technology of China (USTC) in 2007. 
 				<!--
 				He also visited University of Colorado Boulder as a visiting scholar from 2010.8 to 2011.2 (supervised by <a href="https://www.cs.colorado.edu/~lv/">Prof. Qin Lv</a> and <a href="http://ecee.colorado.edu/~shangl/">Prof. Li Shang</a>).
 				-->
-				He is a senior member of ACM and IEEE, and has published two books on recommender systems and over 200 papers in prestigious journals (e.g., PNAS, Nature Communications and TPAMI) and conferences (e.g., ICML, NeurIPS and ICLR). 
+                </p>
+                <p>
+                He is a senior member of ACM and IEEE, and has published two books on recommender systems and over 200 papers in prestigious journals (e.g., PNAS, Nature Communications and TPAMI) and conferences (e.g., ICML, NeurIPS and ICLR).
 				His research interests focus on machine learning and its applications in brain science and healthcare. He has received several awards in recent years, including the 2018 IBM Corporate Award, the EACL 2024 Outstanding Paper Award, and the 2023 China Intelligent Computing Technology Innovators Award.
 				<!--
 				1) recommender systems, e.g., collaborative filtering, explainability, privacy; 
@@ -471,21 +524,26 @@
             <div id="publication">
 			<h3>Publication</h3>
                 <div class="pub-controls" aria-label="Publication filters">
-                    <label for="pub-search">Search</label>
-                    <input id="pub-search" class="pub-search" type="search" placeholder="Title, author, venue, or year" aria-label="Search publications">
-                    <label for="pub-year-filter">Year</label>
-                    <select id="pub-year-filter" aria-label="Filter publications by year">
-                        <option value="all">All years</option>
-                    </select>
-                    <label for="pub-venue-filter">Venue</label>
-                    <select id="pub-venue-filter" aria-label="Filter publications by venue">
-                        <option value="all">All venues</option>
-                    </select>
-                    <button id="pub-filter-reset" class="pub-filter-reset is-hidden" type="button">Reset</button>
-                    <div id="pub-filter-result" class="pub-result" aria-live="polite"></div>
+                    <label for="pub-search">Search
+                        <input id="pub-search" class="pub-search" type="search" placeholder="Title, author, venue, or year" aria-label="Search publications">
+                    </label>
+                    <label for="pub-year-filter">Year
+                        <select id="pub-year-filter" aria-label="Filter publications by year">
+                            <option value="all">All years</option>
+                        </select>
+                    </label>
+                    <label for="pub-venue-filter">Venue
+                        <select id="pub-venue-filter" aria-label="Filter publications by venue">
+                            <option value="all">All venues</option>
+                        </select>
+                    </label>
+                    <div class="pub-filter-status">
+                        <div id="pub-filter-result" class="pub-result" aria-live="polite"></div>
+                        <button id="pub-filter-reset" class="pub-filter-reset is-hidden" type="button">Reset</button>
+                    </div>
                 </div>
 				<!-- Tab links -->
-				<div class="tab">				  
+                <div class="tab" role="group" aria-label="Publication categories">
                   <button class="tablinks" onclick="openCity(event, 'selected')">Selected</button>
 				  <button class="tablinks" onclick="openCity(event, 'allpubs')">All</button>
 				  <button class="tablinks" onclick="openCity(event, 'ml')">Machine Learning</button>
@@ -494,15 +552,15 @@
 				</div>
 
                 <div id="selected" class="tabcontent" style="display: block">
-                    <ul style="padding-left:10px"></ul>
+                    <ul></ul>
                 </div>
 
                 <div id="allpubs" class="tabcontent">
-                    <ul style="padding-left:10px"></ul>
+                    <ul></ul>
                 </div>
 
                 <div id="ml" class="tabcontent">
-				  <ul style="padding-left:10px">
+                    <ul>
                     <!-- ICLR 2027 -->
                     <li><a href="https://openreview.net/pdf?id=7Hlf4ThBes">
                         Visualizing the Invisible: Generative Visual Grounding Empowers Universal EEG Understanding in MLLMs
@@ -586,7 +644,7 @@
                         <br>The Forty-third International Conference on Machine Learning <span>(ICML)</span>. 2026
                         <br />
                     </li>
-                    <li data-selected="1" data-summary="KoPE uses phase synchronization to help vision transformers learn visual structure with less training data and fewer parameters.">
+                    <li data-selected="1" data-summary="KoPE introduces phase synchronization into vision transformers, drawing inspiration from rhythmic activity in the brain. In experiments, the models learned visual structure with **less training data and fewer parameters**.">
                         <a href="https://openreview.net/pdf?id=1rSqVUl7l3">
 						Kuramoto Oscillatory Phase Encoding: Neuro-inspired Synchronization for Improved Learning Efficiency
 					</a>
@@ -748,7 +806,7 @@
                         <br>The Thirty-ninth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2025
                         <br />
                     </li>
-                    <li data-selected="3" data-summary="Trained entirely on simulations, SimSort groups spikes in real recordings by the neuron that produced them.">
+                    <li data-selected="3" data-summary="SimSort learns from simulated electrode recordings to identify which spikes come from the same neuron. It can **sort spikes in real recordings without further training**, even when labeled data are scarce.">
                         <a href="https://openreview.net/pdf?id=IwjkwtkPGb">
 					SimSort: A Data-Driven Framework for Spike Sorting by Large-Scale Electrophysiology Simulation
 					</a>
@@ -871,7 +929,7 @@
                         <br>The Thirteenth International Conference on Learning Representations <span>(ICLR)</span>. 2025
                         <br />
                     </li>
-                    <li data-selected="4" data-code="https://github.com/935963004/NeuroLM" data-summary="NeuroLM turns EEG signals into tokens so a single language model can follow text instructions to analyze brain activity across multiple tasks.">
+                    <li data-selected="4" data-code="https://github.com/935963004/NeuroLM" data-summary="NeuroLM converts EEG signals into tokens that a language model can interpret alongside text. Researchers can **switch between EEG analysis tasks by changing the prompt** instead of training a separate model for each task.">
                         <a href="https://openreview.net/pdf?id=Io9yFt7XH7">
 					NeuroLM: A Universal Multi-task Foundation Model for Bridging the Gap between Language and EEG Signals
 					</a>
@@ -930,7 +988,7 @@
                         <br>The Thirty-eighth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2024 (Spotlight)
                         <br />
                     </li>
-                    <li data-selected="5" data-summary="Using EEG recordings from 20 viewers watching 1,400 clips, EEG2Video learns to reconstruct motion from changes in brain activity.">
+                    <li data-selected="5" data-summary="EEG2Video learns from EEG recordings of 20 people watching 1,400 video clips. It extends visual decoding beyond still images by **reconstructing motion from brain activity**.">
                         <a href="https://openreview.net/pdf?id=RfsfRn9OFd">
 					EEG2Video: Towards Decoding Dynamic Visual Perception from EEG Signals
 					</a>
@@ -983,7 +1041,7 @@
                         <br />
                     </li>
 					<!-- Nature Comm 2024 -->
-                    <li data-selected="6" data-summary="The model treats habits as prior beliefs about what to do and shows how a goal can update those beliefs to guide action.">
+                    <li data-selected="6" data-summary="The Bayesian model treats habits as prior beliefs about what to do and updates them in light of the current goal. It explains **how fast habitual responses and flexible planning work together** to guide decisions.">
                         <a href="https://www.nature.com/articles/s41467-024-48577-7">
 					Synergizing habits and goals with variational Bayes 
 					</a>
@@ -1031,7 +1089,7 @@
                         <br />
                     </li>
 					<!-- EACL 2024 -->
-                    <li data-selected="7" data-summary="MLCopilot retrieves results from past machine learning experiments and uses a language model to propose solutions for new tasks.">
+                    <li>
                         <a href="https://arxiv.org/pdf/2304.14979">
 					MLCopilot: Unleashing the Power of Large Language Models in Solving Machine Learning Tasks 
 					</a> <em style="color:red">(Outstanding Paper)</em>
@@ -1127,7 +1185,7 @@
                         <br>The Thirty-seventh Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2023
                         <br />
                     </li>
-                    <li data-selected="10" data-code="https://github.com/microsoft/JARVIS/tree/main/hugginggpt" data-project="https://github.com/microsoft/JARVIS" data-summary="HuggingGPT uses ChatGPT to break a request into tasks, assign them to specialized Hugging Face models, and combine the results.">
+                    <li data-selected="10" data-code="https://github.com/microsoft/JARVIS/tree/main/hugginggpt" data-project="https://github.com/microsoft/JARVIS" data-summary="HuggingGPT uses ChatGPT to plan subtasks, select specialized Hugging Face models, and combine their outputs. Users can **run multi-step tasks with a single request** without manually connecting the models.">
                         <a href="https://openreview.net/attachment?id=yHdTscY6Ci&name=pdf">
 					HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face
 					</a>
@@ -1340,7 +1398,7 @@
                         <br />
                     </li>					
 					<!-- WWW 2022 -->
-                    <li data-selected="11" data-summary="CAFE detects misleading posts by giving more weight to the relationship between text and images when the two tell different stories.">
+                    <li>
                         <a href="/papers/cafe_www22.pdf">
 					Cross-Modal Ambiguity Learning for Multimodal Fake News Detection</a>
                         <br>Yixuan Chen, Dongsheng Li, Peng Zhang, Jie Sui, Qin Lv, Lu Tun and Li Shang.
@@ -1432,7 +1490,7 @@
 				
 
 				<div id="hl" class="tabcontent" style="display:none">
-				  <ul style="padding-left:10px;">
+                    <ul>
 
                                         <!-- Advanced Science 2026 -->
                                         <li><a href="https://doi.org/10.1002/advs.78125">
@@ -1459,7 +1517,7 @@
                     </li>
 
                     <!-- Nature Communications -->
-                    <li data-selected="2" data-summary="RenalCLIP aligns kidney CT scans with clinical text to support ten tasks, including tumor classification and survival prediction.">
+                    <li>
                         <a href="https://doi.org/10.1038/s41467-026-74175-w">
 					A disease-centric vision-language foundation model for precision oncology in kidney cancer</a>
                         <br>Yuhui Tao, Zhongwei Zhao, Zilong Wang, Xufang Luo, Feng Chen, Kang Wang, Chuanfu Wu, Xue Zhang, Shaoting Zhang, Jiaxi Yao, Xingwei Jin, Xinyang Jiang, Yifan Yang, Dongsheng Li, Lili Qiu, Zhiqiang Shao, Jianming Guo, Nengwang Yu, Ying Xiong & Shuo Wang.
@@ -1499,7 +1557,7 @@
                         <br />
                     </li>					
 					<!-- Nature Communications-->
-                    <li data-selected="8" data-summary="A neural network identified a drug pair that triggered pyroptosis, an inflammatory form of cell death, in models of triple-negative breast cancer.">
+                    <li data-selected="8" data-summary="A neural network used molecular profiles of triple-negative breast cancer to identify two existing drugs to test together. In preclinical models, the combination **killed cancer cells through pyroptosis and stimulated an antitumor immune response**.">
                         <a href="https://www.nature.com/articles/s41467-024-51980-9.pdf">
 					AI-powered omics-based drug pair discovery for pyroptosis therapy targeting triple-negative breast cancer</a>
                         <br>Boshu Ouyang, Caihua Shan, Shun Shen, Xinnan Dai, Qingwang Chen, Xiaomin Su, Yongbin Cao, Xifeng Qin, Ying He, Siyu Wang, Ruizhe Xu, Ruining Hu, Leming Shi, Tun Lu, Wuli Yang, Shaojun Peng, Jun Zhang, Jianxin Wang, Dongsheng Li & Zhiqing Pang.
@@ -1579,7 +1637,7 @@
                         <br />
                     </li>
 					<!-- Nature Cardio Res-->
-                    <li data-selected="12" data-summary="Metabolic profiles of heart tissue revealed three subgroups of patients with hypertrophic cardiomyopathy who differed in cardiac function and survival.">
+                    <li data-selected="12" data-summary="Researchers measured metabolites and lipids in heart tissue from patients with hypertrophic cardiomyopathy. These profiles revealed **three patient subgroups with distinct patterns of heart function and survival**.">
                         <a href="https://www.researchgate.net/publication/360493842_Metabolic_characterization_of_hypertrophic_cardiomyopathy_in_human_heart#fullTextFileContent">
 					Metabolic characterization of hypertrophic cardiomyopathy in human heart</a>
                         <br>Wenmin Wang, Jizheng Wang, Ke Yao, Shuiyun Wang, Meng Nie, Yizi Zhao, Bohong Wang, Huanhuan Pang, Jingjing Xu, Guixin Wu, Minjie Lu, Nan Tang, Chunmei Qi, Hengzhi Pei, Xufang Luo, Dongsheng Li, Tianshu Yang, Qing Sun, Xiang Wei, Yan Li, Dingsheng Jiang, Peng Li, Lei Song, Zeping Hu.
@@ -1587,7 +1645,7 @@
                         <br />
                     </li>
 					<!-- PNAS 2021 -->
-                    <li data-selected="13" data-summary="Satellite measurements of nitrogen dioxide tracked changes in economic activity and helped predict when COVID-19 case growth would slow.">
+                    <li data-selected="13" data-summary="The study used satellite measurements of nitrogen dioxide to track changes in economic activity during lockdowns. These measurements **outperformed human mobility data** in predicting when COVID-19 case growth would slow.">
                         <a href="/papers/PNAS21.pdf">Predicting the effect of confinement on the COVID-19 spread using machine learning enriched with satellite air pollution observations.</a>
                         <br>Xing, X., Xiong, Y., Yang, R., Wang, R., Wang, W., Kan, H., Lu, T., Li, D., Cao, J., Peñuelas, J., Ciais, P., Bauer, N., Boucher, O., Balkanski, Y., Hauglustaine, D., Brasseur, G., Morawska, L., Janssens. I.A., Wang, X., Sardans, J., Wang, Y., Deng, Y., Wang, L., Chen, J., Tang, X., Zhang, R.
                         <br><em style="color:red">Proceedings of the National Academy of Sciences <span>(PNAS)</span></em>. 2021
@@ -1607,7 +1665,7 @@
 				
 				
 				<div id="rs" class="tabcontent" style="display:none">
-				  <ul style="padding-left:10px;">
+                    <ul>
 					<!-- CIKM 2026 -->
                     <li data-code="https://github.com/Mingzhe-Han/RQFedRec"><a href="https://arxiv.org/abs/2601.18570">
 					Dynamic Feature-Embedding Communication via Codebook Distillation for Federated Recommendation
@@ -1840,7 +1898,7 @@
                         <br />
                     </li>					
 					<!-- CIKM 2021 -->
-                    <li data-selected="14" data-summary="Viewing collaborative filtering through the lens of graph signal processing led to GF-CF, which computes recommendations without backpropagation.">
+                    <li data-selected="14" data-summary="GF-CF applies a closed-form graph filter to interactions between users and items to generate recommendations. Across three benchmarks, it **rivaled deep learning models without backpropagation**.">
                         <a href="/papers/GCN_cikm21.pdf">How Powerful is Graph Convolution for Recommendation?</a>
                         <br>Yifei Shen, Yongji Wu, Yao Zhang, Caihua Shan, Jun Zhang, B. Khaled Letaief and Dongsheng Li.
                         <br>The 30th ACM International Conference on Information and Knowledge Management <span>(CIKM)</span>. 2021
@@ -1915,7 +1973,7 @@
                         <br />
                     </li>
 					<!-- NeurIPS 2017 -->
-                    <li data-selected="15" data-summary="MRMA combines models of different ranks to capture patterns that vary in complexity across groups of users and items.">
+                    <li data-selected="15" data-summary="MRMA combines matrices of different ranks to capture rating patterns that vary in complexity across users and items. It **predicted ratings more accurately than six baselines** on the MovieLens and Netflix datasets.">
                         <a href="/papers/mrma_nips17.pdf">Mixture-Rank Matrix Approximation for Collaborative Filtering</a>
                         <br> Dongsheng Li, Chao Chen, Wei Liu, Tun Lu, Ning Gu, Stephen M. Chu.
                         <br> Advances in Neural Information Processing Systems <span>(NeurIPS)</span>, 2017 
@@ -1940,7 +1998,7 @@
                         <br />
                     </li>                    
                     <!-- icml 16 -->
-                    <li data-selected="16" data-summary="A new training objective improves predictions of missing ratings by making low-rank models less sensitive to small changes in the training data.">
+                    <li data-selected="16" data-summary="A new training objective makes low-rank models less sensitive to small changes in the observed ratings. The resulting models **predicted unseen ratings more accurately** than both individual models and ensembles.">
                         <a href="/papers/sma_icml16.pdf">Low-Rank
 							Matrix Approximation with Stability</a>
                         <br> Dongsheng Li, Chao Chen, Qin Lv, Junchi Yan, Stephen Chu, Li Shang
@@ -2081,10 +2139,11 @@
 	  }
 	  tablinks = document.getElementsByClassName("tablinks");
 	  for (i = 0; i < tablinks.length; i++) {
-		tablinks[i].className = tablinks[i].className.replace(" active", "");
+        const active = tablinks[i] === evt.currentTarget;
+        tablinks[i].classList.toggle('active', active);
+        tablinks[i].setAttribute('aria-pressed', String(active));
 	  }
 	  document.getElementById(cityName).style.display = "block";
-	  evt.currentTarget.className += " active";
       trackPublicationAction("tab", evt.currentTarget.dataset.baseLabel || evt.currentTarget.textContent.trim());
 	  if (typeof window.updatePublicationView === "function") {
 		window.updatePublicationView();
@@ -2226,11 +2285,27 @@
                 const panel = match ? document.getElementById(match[1]) : null;
                 const count = panel ? panel.querySelectorAll('ul > li:not(.pub-year-heading)').length : 0;
                 button.dataset.baseLabel = button.dataset.baseLabel || button.textContent.trim();
-                button.textContent = button.dataset.baseLabel + ' (' + count + ')';
+                button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+                const counter = document.createElement('span');
+                counter.className = 'tab-count';
+                counter.textContent = count;
+                button.replaceChildren(button.dataset.baseLabel + ' ', counter);
             });
         }
 
-        function publicationCitation(li) {
+        function formatVenue(li, meta) {
+            const name = meta.textContent.trim().split(/\s*\(?\*|,\s*(?:Vol|Issue|10\.)|[.,]?\s*\b(?:19|20)\d{2}\b\.?$/i)[0];
+            const conference = /conference|symposium|workshop|annual meeting|findings of|advances in neural|acm multimedia|interspeech|ML4H/i.test(name);
+            if (li.parentElement === selectedList && conference && li.dataset.pubVenue !== 'Other') {
+                const label = meta.querySelector('a[href]') || document.createElement('span');
+                label.title = name;
+                label.textContent = li.dataset.pubVenue + ' ' + li.dataset.pubYear;
+                meta.replaceChildren(label);
+            }
+            return { name, conference };
+        }
+
+        function publicationCitation(li, venue) {
             const title = li.querySelector('.pub-title');
             const name = title.textContent.trim().replace(/\s+/g, ' ');
             const authors = li.querySelector('.pub-authors').textContent.trim().replace(/\*/g, '');
@@ -2239,22 +2314,18 @@
                 : authors.replace(/\.$/, '').split(/,\s*(?:(?:and|&)\s+)?|\s+(?:and|&)\s+/);
             const year = li.dataset.pubYear;
             const key = names[0].split(',')[0].split(/\s+/).pop() + year + name.replace(/[^a-z0-9]/gi, '').slice(0, 20);
-            const venue = li.querySelector('.pub-meta').cloneNode(true);
-            venue.querySelectorAll('.pub-badge').forEach(function(badge) { badge.remove(); });
-            const publicationName = venue.textContent.trim().split(/\s*\(?\*|,\s*(?:Vol|Issue|10\.)|[.,]?\s*\b(?:19|20)\d{2}\b\.?$/i)[0];
-            const conference = /conference|symposium|workshop|annual meeting|findings of|advances in neural|acm multimedia|interspeech|ML4H/i.test(publicationName);
             const escape = value => value.replace(/[&%$#_]/g, '\\$&');
             return [
-                '@' + (conference ? 'inproceedings' : 'article') + '{' + key + ',',
+                '@' + (venue.conference ? 'inproceedings' : 'article') + '{' + key + ',',
                 '  title = {{' + escape(name) + '}},',
                 '  author = {' + escape(names.join(' and ')) + '},',
-                '  ' + (conference ? 'booktitle' : 'journal') + ' = {' + escape(publicationName) + '},',
+                '  ' + (venue.conference ? 'booktitle' : 'journal') + ' = {' + escape(venue.name) + '},',
                 '  year = {' + year + '}',
                 '}'
             ].join('\n');
         }
 
-        function addPublicationResources(li, title, meta) {
+        function addPublicationResources(li, title, venue) {
             const resources = document.createElement('span');
             resources.className = 'pub-resources';
             function addLink(label, url) {
@@ -2272,9 +2343,7 @@
             } else if (href.startsWith('https://openreview.net/forum?id=')) {
                 addLink('PDF', href.replace('/forum?', '/pdf?'));
             }
-            const existingCode = meta.querySelector('a[href^="https://github.com/"]');
-            addLink('Code', li.dataset.code || existingCode?.href);
-            if (existingCode) { existingCode.remove(); }
+            addLink('Code', li.dataset.code);
             addLink('Project', li.dataset.project);
             const button = document.createElement('button');
             button.type = 'button';
@@ -2284,7 +2353,7 @@
             const citation = document.createElement('pre');
             citation.hidden = true;
             button.addEventListener('click', function() {
-                if (!citation.textContent) { citation.textContent = publicationCitation(li); }
+                if (!citation.textContent) { citation.textContent = publicationCitation(li, venue); }
                 citation.hidden = !citation.hidden;
                 button.setAttribute('aria-expanded', String(!citation.hidden));
             });
@@ -2345,6 +2414,12 @@
                     return '';
                 });
             });
+            const existingCode = meta.querySelector('a[href^="https://github.com/"]');
+            if (existingCode) {
+                li.dataset.code = li.dataset.code || existingCode.href;
+                existingCode.remove();
+            }
+            const venue = formatVenue(li, meta);
             badges.forEach(function(label) {
                 const badge = document.createElement('small');
                 badge.className = 'pub-badge';
@@ -2356,7 +2431,7 @@
             title.classList.add('pub-title');
             authorBreak.replaceWith(authors);
             venueBreak.replaceWith(meta);
-            addPublicationResources(li, title, meta);
+            addPublicationResources(li, title, venue);
         }
 
         const sourceItems = Array.from(publication.querySelectorAll('.tabcontent:not(#allpubs):not(#selected) ul li'));
@@ -2400,7 +2475,14 @@
                 if (ul === selectedList && li.dataset.summary) {
                     const summary = document.createElement('p');
                     summary.className = 'pub-summary';
-                    summary.textContent = li.dataset.summary;
+                    const parts = li.dataset.summary.split('**');
+                    if (parts.length === 3) {
+                        const takeaway = document.createElement('strong');
+                        takeaway.textContent = parts[1];
+                        summary.append(parts[0], takeaway, parts[2]);
+                    } else {
+                        summary.textContent = li.dataset.summary;
+                    }
                     li.querySelector('.pub-resources').after(summary);
                     li.dataset.pubText += ' ' + summary.textContent.toLowerCase();
                 }
@@ -2513,7 +2595,9 @@
                 visibleItems.forEach(function(li) {
                     li.style.display = 'list-item';
                 });
-                updateYearHeaders(ul, visibleItems);
+                if (ul !== selectedList) {
+                    updateYearHeaders(ul, visibleItems);
+                }
 
                 const toggle = ul._toggle;
                 if (toggle) {
