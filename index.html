@@ -6,7 +6,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>DongSheng Li's Homepage</title>
+    <title>Dongsheng Li | Homepage</title>
     <meta name="description" content="Dongsheng Li's personal website. Principal Research Manager at Microsoft Research Asia focusing on machine learning, healthcare AI, and recommender systems.">
     <meta name="keywords" content="Dongsheng Li, machine learning, healthcare AI, recommender systems, Microsoft Research Asia, publications">
     <meta name="author" content="Dongsheng Li">
@@ -123,6 +123,18 @@
 
                 #content h3:not(#books) { margin-top: 0; }
                 #about p { line-height: 1.65; padding-bottom: 0; }
+
+                #hire {
+                    margin-top: 18px;
+                    padding: 12px 16px;
+                    border-left: 3px solid #3885a6;
+                    background: #eef7fb;
+                    color: #23475b;
+                    line-height: 1.6;
+                }
+                #hire strong { color: #164462; }
+                #hire p { margin: 2px 0 0; padding: 0; }
+                #content #hire a { background: transparent; overflow-wrap: anywhere; }
 
                 .contact-links {
                     display: flex;
@@ -277,7 +289,7 @@
                     min-height: 34px;
                 }
 
-                .pub-filter-reset {
+                .pub-controls button {
                     background: none;
                     border: 0;
                     padding: 6px;
@@ -286,7 +298,8 @@
                     cursor: pointer;
                 }
 
-                .pub-filter-reset:hover { text-decoration: underline; }
+                .pub-controls button:hover { text-decoration: underline; }
+                .pub-result button { padding-inline: 0; }
                 .pub-filter-reset.is-hidden { display: none; }
 
                 .pub-result {
@@ -448,6 +461,10 @@
         @media (max-width: 480px) {
             .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
+        @media (max-width: 379px) {
+            #main-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            #main-nav .main-nav-link { justify-content: center; }
+        }
     </style>
 </head>
 
@@ -458,9 +475,9 @@
             <nav id="main-nav" aria-label="Primary">
                 <a class="main-nav-link" href="#top">Home</a>
                 <a class="main-nav-link" href="#about">About</a>
-				<!--a class="main-nav-link" href="http://recmind.cn/#research">Research Interests</a-->
+                <a class="main-nav-link" href="#research">Research</a>
                 <a class="main-nav-link" href="#books">Books</a>
-                <a class="main-nav-link" href="#publication">Publication</a>
+                <a class="main-nav-link" href="#publication">Publications</a>
                 <!--a class="main-nav-link" href="http://recmind.cn/#work">Working</a-->
                 <a class="main-nav-link" href="#awards">Awards</a>
             </nav>
@@ -484,7 +501,7 @@
                     <!--<i class="fab fa-github"></i> <a href="https://github.com/ldscc/">Github</a>
 					<br>-->
                     <a href="https://www.researchgate.net/profile/Dongsheng_Li7"><i class="fab fa-researchgate" aria-hidden="true"></i>ResearchGate</a>
-                    <a href="https://scholar.google.com/citations?user=VNg5rA8AAAAJ&hl=zh-CN"><i class="fab fa-google" aria-hidden="true"></i>GoogleScholar</a>
+                    <a href="https://scholar.google.com/citations?user=VNg5rA8AAAAJ&hl=zh-CN"><i class="fab fa-google" aria-hidden="true"></i>Google Scholar</a>
                     <a href="https://orcid.org/0000-0003-3103-8442"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a>
                 </p>
             </div>
@@ -495,19 +512,21 @@
 			<a name="abt"></a>
             <div id="about">
                 <!--h3>About</h3-->
-				<p>
+                <p>
                 Dongsheng Li is a Principal Research Manager at Microsoft Research Asia (MSRA) in Shanghai, China, where he leads the <a href="http://ai-ml.cn/">MSRA Shanghai AI/ML Group</a>.
                 He also serves as an adjunct professor at Fudan University's School of Computer Science in Shanghai.
+                His research focuses on machine learning and its applications in brain science and healthcare.
+                </p>
+                <p>
+                He has published two books on recommender systems and more than 200 research papers. His work has appeared in leading journals such as PNAS, Nature Communications, and TPAMI, as well as at major conferences such as ICML, NeurIPS, and ICLR.
+                He is a Senior Member of both ACM and IEEE. His honors include the 2018 IBM Corporate Award, the EACL 2024 Outstanding Paper Award, and the 2023 China Intelligent Computing Technology Innovators Award.
+                </p>
+                <p>
                 Before joining MSRA, he was a Research Staff Member (RSM) at the Shanghai office of IBM Research - China.
                 He earned his Ph.D. from Fudan University in 2012 and his B.E. from the University of Science and Technology of China (USTC) in 2007.
 				<!--
 				He also visited University of Colorado Boulder as a visiting scholar from 2010.8 to 2011.2 (supervised by <a href="https://www.cs.colorado.edu/~lv/">Prof. Qin Lv</a> and <a href="http://ecee.colorado.edu/~shangl/">Prof. Li Shang</a>).
 				-->
-                </p>
-                <p>
-                His research focuses on machine learning and its applications in brain science and healthcare.
-                He has published two books on recommender systems and more than 200 research papers. His work has appeared in leading journals such as PNAS, Nature Communications, and TPAMI, as well as at major conferences such as ICML, NeurIPS, and ICLR.
-                He is a Senior Member of both ACM and IEEE. His recent honors include the 2018 IBM Corporate Award, the EACL 2024 Outstanding Paper Award, and the 2023 China Intelligent Computing Technology Innovators Award.
 				<!--
 				1) recommender systems, e.g., collaborative filtering, explainability, privacy; 
 				2) machine learning, e.g., graph neural network, reinforcement learning, ensemble learning, domain adaptation/generalization;  
@@ -516,11 +535,10 @@
 				-->
 				</p>
 			</div>
-			<div id="hire">
-                <p> 
-                We are <em style="color:red">hiring researchers and interns</em>. Please email me <i class="fas fa-inbox"></i> <a href="mailto:dongsli@microsoft.com">dongsli@microsoft.com</a> if you are interested to join MSRA Shanghai.
-				</p>
-			</div>
+            <div id="hire">
+                <strong>Open Positions</strong>
+                <p>We are hiring researchers and interns at Microsoft Research Asia in Shanghai. If you are interested in joining our team, please contact me at <a href="mailto:dongsli@microsoft.com">dongsli@microsoft.com</a>.</p>
+            </div>
             <section id="research" class="research-interests" aria-labelledby="research-heading">
                 <h3 id="research-heading">Research Interests</h3>
                 <div class="ri-items">
@@ -551,8 +569,8 @@
                         <p>I develop machine learning methods that combine medical images, clinical text, and molecular data to study disease, improve diagnosis, and identify promising treatments.</p>
                         <p class="ri-papers">Representative work:
                             <a href="https://doi.org/10.1038/s41467-026-74175-w">RenalCLIP</a> &middot;
-                            <a href="https://www.nature.com/articles/s41467-024-51980-9.pdf">AI-Powered Drug Pair Discovery</a> &middot;
-                            <a href="https://www.researchgate.net/publication/360493842_Metabolic_characterization_of_hypertrophic_cardiomyopathy_in_human_heart#fullTextFileContent">Metabolic Characterization of Hypertrophic Cardiomyopathy</a>
+                            <a href="https://www.nature.com/articles/s41467-024-51980-9.pdf">Drug Pair Discovery</a> &middot;
+                            <a href="https://www.researchgate.net/publication/360493842_Metabolic_characterization_of_hypertrophic_cardiomyopathy_in_human_heart#fullTextFileContent">HCM Metabolomics</a>
                         </p>
                     </div>
                     <div>
@@ -560,8 +578,8 @@
                         <p>I study the foundations of personalized recommendation, from matrix approximation and graph signal processing to generative recommendation and human-centered AI agents.</p>
                         <p class="ri-papers">Representative work:
                             <a href="papers/GCN_cikm21.pdf">GF-CF</a> &middot;
-                            <a href="papers/mrma_nips17.pdf">Mixture-Rank Matrix Approximation</a> &middot;
-                            <a href="papers/sma_icml16.pdf">Low-Rank Matrix Approximation with Stability</a> &middot;
+                            <a href="papers/mrma_nips17.pdf">MRMA</a> &middot;
+                            <a href="papers/sma_icml16.pdf">StableMA</a> &middot;
                             <a href="https://arxiv.org/abs/2308.09904">RAH</a>
                         </p>
                     </div>
@@ -593,10 +611,10 @@
 		
             <a name="pub"></a>
             <div id="publication">
-			<h3>Publication</h3>
+            <h3>Publications</h3>
                 <div class="pub-controls" aria-label="Publication filters">
                     <label for="pub-search">Search
-                        <input id="pub-search" class="pub-search" type="search" placeholder="Title, author, venue, or year" aria-label="Search publications">
+                        <input id="pub-search" class="pub-search" type="search" placeholder="Title, alias, author, venue, or year" aria-label="Search publications">
                     </label>
                     <label for="pub-year-filter">Year
                         <select id="pub-year-filter" aria-label="Filter publications by year">
@@ -609,16 +627,19 @@
                         </select>
                     </label>
                     <div class="pub-filter-status">
-                        <div id="pub-filter-result" class="pub-result" aria-live="polite"></div>
+                        <div id="pub-filter-result" class="pub-result" aria-live="polite">
+                            <span></span>
+                            <button id="pub-view-all" type="button" hidden></button>
+                        </div>
                         <button id="pub-filter-reset" class="pub-filter-reset is-hidden" type="button">Reset</button>
                     </div>
                 </div>
 				<!-- Tab links -->
                 <div class="tab" role="group" aria-label="Publication categories">
                   <button class="tablinks" onclick="openCity(event, 'selected')">Selected</button>
-				  <button class="tablinks" onclick="openCity(event, 'allpubs')">All</button>
+                  <button id="pub-all-tab" class="tablinks" onclick="openCity(event, 'allpubs')">All</button>
 				  <button class="tablinks" onclick="openCity(event, 'ml')">Machine Learning</button>
-				  <button class="tablinks" onclick="openCity(event, 'rs')">Recommender System</button>
+                  <button class="tablinks" onclick="openCity(event, 'rs')">Recommender Systems</button>
 				  <button class="tablinks" onclick="openCity(event, 'hl')">AI for Science / Health</button>
 				</div>
 
@@ -733,7 +754,7 @@
                     <li><a href="https://openreview.net/pdf?id=fPX6A4us61">
 						Stabilized Supralinear Networks Learn to Switch Coding Strategies Balancing Cost and Performance
 					</a>
-                        <br>Haoyu Albert Wang, Wei P Dai, Jialun Ma, Jiawei Zhang, jinqi liu, Mingchen Jiang, Mingqing Xiao, Yansen Wang, Dongqi Han, Dongsheng Li, Yuguo Yu.
+                        <br>Haoyu Albert Wang, Wei P Dai, Jialun Ma, Jiawei Zhang, Jinqi Liu, Mingchen Jiang, Mingqing Xiao, Yansen Wang, Dongqi Han, Dongsheng Li, Yuguo Yu.
                         <br>The Forty-third International Conference on Machine Learning <span>(ICML)</span>. 2026
                         <br />
                     </li>
@@ -772,7 +793,7 @@
 					<li><span>
 						Federated Parameter-Efficient Selective Fine-Tuning for Vision-Language Models via Global-Local Masking
 					</span>
-                        <br>Wentao Gu, XINYANG JIANG, Junyao Gao, Yuhao Xue, Dongsheng Li, Yanwei Fu, Cairong Zhao.
+                        <br>Wentao Gu, Xinyang Jiang, Junyao Gao, Yuhao Xue, Dongsheng Li, Yanwei Fu, Cairong Zhao.
                         <br>ACM Multimedia <span>(MM)</span>. 2026
                         <br />
                     </li>
@@ -780,7 +801,7 @@
 					<li><a href="https://openreview.net/pdf?id=NHP2Y8IVMU">
 						Exploring Interpretability for Visual Prompt Tuning with Cross-layer Concepts
 					</a>
-                        <br>Yubin Wang, XINYANG JIANG, De Cheng, Xiangqian Zhao, Zilong Wang, Dongsheng Li, Cairong Zhao.
+                        <br>Yubin Wang, Xinyang Jiang, De Cheng, Xiangqian Zhao, Zilong Wang, Dongsheng Li, Cairong Zhao.
                         <br>The Fourteenth International Conference on Learning Representations <span>(ICLR)</span>. 2026
                         <br />
                     </li>
@@ -794,7 +815,7 @@
                     <li><a href="https://openreview.net/pdf?id=gPTjQxC74G">
 						Joint Adaptation of Uni-modal Foundation Models for Multi-modal Alzheimer's Disease Diagnosis
 					</a>
-                        <br>Wentao Gu, Yuquan Li, XINYANG JIANG, Zilong Wang, Dongsheng Li, Zehui Li, Zijian Dong, Cairong Zhao.
+                        <br>Wentao Gu, Yuquan Li, Xinyang Jiang, Zilong Wang, Dongsheng Li, Zehui Li, Zijian Dong, Cairong Zhao.
                         <br>The Fourteenth International Conference on Learning Representations <span>(ICLR)</span>. 2026
                         <br />
                     </li>
@@ -822,7 +843,7 @@
                     <li><a href="https://openreview.net/pdf?id=psJiUopUt7">
 						Reasoning-Driven Multimodal LLM for Domain Generalization
 					</a>
-                        <br>Zhipeng Xu, Zilong Wang, XINYANG JIANG, Dongsheng Li, De Cheng, Nannan Wang.
+                        <br>Zhipeng Xu, Zilong Wang, Xinyang Jiang, Dongsheng Li, De Cheng, Nannan Wang.
                         <br>The Fourteenth International Conference on Learning Representations <span>(ICLR)</span>. 2026
                         <br />
                     </li>
@@ -859,7 +880,7 @@
 					<li><a href="https://openreview.net/pdf?id=sbmYVM4zRr">
 					Chain-of-Model Learning for Language Model
 					</a>
-                        <br>Xiaohua Wang, Kaitao Song, Xu Tan, Huiqiang Jiang, Chengruidong Zhang, Yongliang Shen, Cen LU, Zihao Li, Zifan Song, Caihua Shan, Yansen Wang, Kan Ren, Xiaoqing Zheng, Tao Qin, Yuqing Yang, Dongsheng Li, Lili Qiu.
+                        <br>Xiaohua Wang, Kaitao Song, Xu Tan, Huiqiang Jiang, Chengruidong Zhang, Yongliang Shen, Cen Lu, Zihao Li, Zifan Song, Caihua Shan, Yansen Wang, Kan Ren, Xiaoqing Zheng, Tao Qin, Yuqing Yang, Dongsheng Li, Lili Qiu.
                         <br>The Thirty-ninth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2025
                         <br />
                     </li>
@@ -958,7 +979,7 @@
 					<li><a href="https://openreview.net/pdf?id=YDtYyUjn3G">
 					Adversarial Domain Prompt Tuning and Generation for Single Domain Generalization
 					</a>
-                        <br>Zhipeng Xu, De Cheng, XINYANG JIANG, Nannan Wang, Dongsheng Li, Xinbo Gao.
+                        <br>Zhipeng Xu, De Cheng, Xinyang Jiang, Nannan Wang, Dongsheng Li, Xinbo Gao.
                         <br>The 2025 Conference on Computer Vision and Pattern Recognition <span>(CVPR)</span>. 2025
                         <br />
                     </li>
@@ -989,7 +1010,7 @@
 					<li><a href="https://openreview.net/pdf?id=gkUyYcY1W9">
 					SharedContextBench: How Lossy are Long-context Methods in KV Cache Reuse
 					</a>
-                        <br>YUCHENG LI, Huiqiang Jiang, Qianhui Wu, Xufang Luo, Surin Ahn, Chengruidong Zhang, Amir H. Abdi, Dongsheng Li, Jianfeng Gao, Yuqing Yang, Lili Qiu.
+                        <br>Yucheng Li, Huiqiang Jiang, Qianhui Wu, Xufang Luo, Surin Ahn, Chengruidong Zhang, Amir H. Abdi, Dongsheng Li, Jianfeng Gao, Yuqing Yang, Lili Qiu.
                         <br>The Thirteenth International Conference on Learning Representations <span>(ICLR)</span>. 2025
                         <br />
                     </li>
@@ -1025,7 +1046,7 @@
 					<li><a href="https://openreview.net/pdf?id=oQoQ4u6MQC">
 					DreamDistribution: Prompt Distribution Learning for Text-to-Image Diffusion Models
 					</a>
-                        <br>Brian Nlong Zhao, Yuhang Xiao, Jiashu Xu, XINYANG JIANG, Yifan Yang, Dongsheng Li, Laurent Itti, Vibhav Vineet, Yunhao Ge.
+                        <br>Brian Nlong Zhao, Yuhang Xiao, Jiashu Xu, Xinyang Jiang, Yifan Yang, Dongsheng Li, Laurent Itti, Vibhav Vineet, Yunhao Ge.
                         <br>The Thirteenth International Conference on Learning Representations <span>(ICLR)</span>. 2025
                         <br />
                     </li>
@@ -1041,7 +1062,7 @@
 					<li><a href="https://openreview.net/pdf?id=Eu80DGuOcs">
 					Understanding and Improving Training-free Loss-based Diffusion Guidance
 					</a>
-                        <br>Yifei Shen, XINYANG JIANG, Yifan Yang, Yezhen Wang, Dongqi Han, Dongsheng Li.
+                        <br>Yifei Shen, Xinyang Jiang, Yifan Yang, Yezhen Wang, Dongqi Han, Dongsheng Li.
                         <br>The Thirty-eighth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2024
                         <br />
                     </li>
@@ -1084,7 +1105,7 @@
                     <li data-code="https://github.com/microsoft/MInference" data-project="https://aka.ms/MInference"><a href="https://openreview.net/pdf?id=fPBACAbqSN">
 					MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention
 					</a>
-                        <br>Huiqiang Jiang, YUCHENG LI, Chengruidong Zhang, Qianhui Wu, Xufang Luo, Surin Ahn, Zhenhua Han, Amir H. Abdi, Dongsheng Li, Chin-Yew Lin, Yuqing Yang, Lili Qiu.
+                        <br>Huiqiang Jiang, Yucheng Li, Chengruidong Zhang, Qianhui Wu, Xufang Luo, Surin Ahn, Zhenhua Han, Amir H. Abdi, Dongsheng Li, Chin-Yew Lin, Yuqing Yang, Lili Qiu.
                         <br>The Thirty-eighth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2024 (Spotlight)
                         <br />
                     </li>
@@ -1334,14 +1355,14 @@
 					<!-- ICLR 2023 -->
 					<li><a href="https://openreview.net/pdf?id=BqrPeZ_e5P">
 						SIMPLE: Specialized Model-Sample Matching for Domain Generalization</a>
-                        <br>Ziyue Li, Kan Ren, XINYANG JIANG, Yifei Shen, Haipeng Zhang, Dongsheng Li.
+                        <br>Ziyue Li, Kan Ren, Xinyang Jiang, Yifei Shen, Haipeng Zhang, Dongsheng Li.
                         <br>The 11th International Conference on Learning Representations <span>(ICLR)</span>. 2023
                         <br/>
                     </li>
 					<!-- ICLR 2023 -->
 					<li><a href="https://openreview.net/pdf?id=n-bvaLSCC78">
 						EA-HAS-Bench: Energy-aware Hyperparameter and Architecture Search Benchmark</a>
-                        <br>Shuguang Dou, XINYANG JIANG, Cai Rong Zhao, Dongsheng Li.
+                        <br>Shuguang Dou, Xinyang Jiang, Cai Rong Zhao, Dongsheng Li.
                         <br>The 11th International Conference on Learning Representations <span>(ICLR)</span>. 2023 (Spotlight)
                         <br/>
                     </li>
@@ -1574,7 +1595,7 @@
                     <!-- Findings of EMNLP 2026 -->
 					<li><a href="https://openreview.net/forum?id=gC1m98w7cq">
 					MedCUA-Bench: A Screenshot-Only Benchmark for Clinical Computer-Use Agents</a>
-                        <br>Jia Yu, Zilong Wang, XINYANG JIANG, Dongsheng Li, Shuo Wang.
+                        <br>Jia Yu, Zilong Wang, Xinyang Jiang, Dongsheng Li, Shuo Wang.
                         <br>Findings of the Association for Computational Linguistics: EMNLP <span>(EMNLP)</span>. 2026
                         <br />
                     </li>
@@ -2140,7 +2161,7 @@
 			<!-- Honors and Awards -->
             <a name="awd"></a>
             <div id="awards">
-                <h3>Awards</h3>
+                <h3>Honors &amp; Awards</h3>
 				<ul style="padding-left:10px;">
                     <li>Outstanding Technical Achievement Award, IBM Research, 2016</li>
                     <li>Outstanding Technical Achievement Award, IBM Research, 2017</li>
@@ -2229,10 +2250,16 @@
         const yearFilter = document.getElementById('pub-year-filter');
         const venueFilter = document.getElementById('pub-venue-filter');
         const resetButton = document.getElementById('pub-filter-reset');
-        const result = document.getElementById('pub-filter-result');
+        const result = document.querySelector('#pub-filter-result span');
+        const viewAllButton = document.getElementById('pub-view-all');
+        const allTab = document.getElementById('pub-all-tab');
         const publication = document.getElementById('publication');
         const years = new Set();
         const venues = new Set();
+
+        function normalizeSearchText(text) {
+            return text.toLowerCase().replace(/[-\u2010-\u2015\u2212]+/g, '-').replace(/\s+/g, ' ').trim();
+        }
 
         function getYear(text) {
             const matches = text.match(/\b(19|20)\d{2}\b/g);
@@ -2506,6 +2533,24 @@
         }
 
         const sourceItems = Array.from(publication.querySelectorAll('.tabcontent:not(#allpubs):not(#selected) ul li'));
+        const siteRoot = document.querySelector('link[rel="canonical"]').href;
+        const paperUrl = link => new URL(link.getAttribute('href'), siteRoot).href;
+        const representativeLinks = new Map();
+        document.querySelectorAll('#research .ri-papers a[href]').forEach(function(link) {
+            representativeLinks.set(paperUrl(link), link);
+        });
+        sourceItems.forEach(function(item) {
+            const title = item.firstElementChild;
+            if (!title?.matches('a[href]')) { return; }
+            const link = representativeLinks.get(paperUrl(title));
+            if (!link) { return; }
+            const alias = link.textContent.trim();
+            const fullTitle = title.textContent.trim().replace(/\s+/g, ' ');
+            link.title = fullTitle;
+            link.setAttribute('aria-label', fullTitle.startsWith(alias) ? fullTitle : alias + ': ' + fullTitle);
+            item.dataset.alias = alias;
+        });
+
         const selectedList = publication.querySelector('#selected ul');
         sourceItems
             .filter(item => item.hasAttribute('data-selected'))
@@ -2539,7 +2584,7 @@
                 const text = li.innerText || li.textContent;
                 const year = getYear(text);
                 const venue = getVenue(text);
-                li.dataset.pubText = text.toLowerCase().replace(/\s+/g, ' ');
+                let searchText = text + ' ' + (li.dataset.alias || '');
                 li.dataset.pubYear = year;
                 li.dataset.pubVenue = venue;
                 formatPublication(li);
@@ -2555,8 +2600,9 @@
                         summary.textContent = li.dataset.summary;
                     }
                     li.querySelector('.pub-resources').after(summary);
-                    li.dataset.pubText += ' ' + summary.textContent.toLowerCase();
+                    searchText += ' ' + summary.textContent;
                 }
+                li.dataset.pubText = normalizeSearchText(searchText);
                 years.add(year);
                 venues.add(venue);
             });
@@ -2600,6 +2646,7 @@
             });
 
         function updateResultText() {
+            viewAllButton.hidden = true;
             const panel = activeTabPanel();
             if (!panel) {
                 result.textContent = '';
@@ -2618,8 +2665,15 @@
             const yearText = selectedYear === 'all' ? '' : ' from ' + selectedYear;
             const venueText = selectedVenue === 'all' ? '' : ' ' + selectedVenue;
             const searchLabel = searchText ? ' matching "' + searchText + '"' : '';
-            const totalLabel = count === total ? '' : ' (' + total + ' total)';
-            result.textContent = 'Showing ' + count + venueText + (count === 1 ? ' paper' : ' papers') + yearText + searchLabel + ' in ' + activeCategoryName() + totalLabel;
+            const totalLabel = count && count !== total ? ' (' + total + ' total)' : '';
+            const quantity = ul._visibleCount < count ? ul._visibleCount + ' of ' + count : count;
+            const prefix = count ? 'Showing ' + quantity : 'No';
+            result.textContent = prefix + venueText + (count === 1 ? ' publication' : ' publications') + yearText + searchLabel + ' in ' + activeCategoryName() + totalLabel;
+            if (ul === selectedList && !count && allList._matchedCount) {
+                const matches = allList._matchedCount;
+                viewAllButton.textContent = 'View ' + matches + (matches === 1 ? ' result' : ' results') + ' in All';
+                viewAllButton.hidden = false;
+            }
         }
 
         function updateYearHeaders(ul, visibleItems) {
@@ -2641,7 +2695,7 @@
         }
 
         function applyFilters() {
-            const query = searchInput.value.trim().toLowerCase();
+            const terms = normalizeSearchText(searchInput.value).split(' ').filter(Boolean);
             const selectedYear = yearFilter.value;
             const selectedVenue = venueFilter.value;
 
@@ -2651,7 +2705,7 @@
                 });
 
                 const matched = ul._allItems.filter(function(li) {
-                    const textMatch = !query || li.dataset.pubText.indexOf(query) !== -1;
+                    const textMatch = terms.every(term => li.dataset.pubText.includes(term));
                     const yearMatch = selectedYear === 'all' || li.dataset.pubYear === selectedYear;
                     const venueMatch = selectedVenue === 'all' || li.dataset.pubVenue === selectedVenue;
                     return textMatch && yearMatch && venueMatch;
@@ -2662,6 +2716,7 @@
 
                 const limit = ul === selectedList ? Infinity : MAX_VISIBLE;
                 const visibleCount = ul._expanded ? matched.length : Math.min(limit, matched.length);
+                ul._visibleCount = visibleCount;
                 const visibleItems = matched.slice(0, visibleCount);
                 visibleItems.forEach(function(li) {
                     li.style.display = 'list-item';
@@ -2707,6 +2762,11 @@
             resetExpanded();
             trackPublicationAction('venue', venueFilter.value);
             applyFilters();
+        });
+
+        viewAllButton.addEventListener('click', function() {
+            allTab.click();
+            allTab.focus();
         });
 
         resetButton.addEventListener('click', function() {
