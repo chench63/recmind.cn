@@ -111,6 +111,7 @@
                 }
 
                 #about,
+                #research,
                 #publication,
                 #books,
                 #awards {
@@ -138,10 +139,47 @@
                     white-space: nowrap;
                 }
 
-                .research-interests {
-                    margin-top: 6px;
+                .research-interests .ri-items {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 16px;
+                    margin-top: 16px;
+                }
+
+                @media (min-width: 769px) {
+                    .research-interests .ri-items > div {
+                        display: flex;
+                        flex-direction: column;
+                        padding: 16px;
+                        background: #fff;
+                        border: 1px solid #dfe8ec;
+                        border-radius: 6px;
+                        box-shadow: 0 2px 8px rgba(20, 52, 70, 0.055);
+                    }
+                }
+
+                .research-interests h4 {
+                    margin: 0 0 6px;
+                    font-family: inherit;
+                    font-size: 16px;
+                    font-weight: 600;
+                    line-height: 1.4;
+                    color: #164462;
+                    text-wrap: balance;
+                }
+
+                .research-interests p {
+                    margin: 0;
+                    padding: 0;
                     font-size: 14px;
-                    color: #333;
+                    line-height: 1.6;
+                }
+
+                .research-interests .ri-papers {
+                    margin-top: auto;
+                    padding-top: 6px;
+                    color: #53626b;
+                    font-size: 13px;
                 }
 
                 #publication .tabcontent li a:hover {
@@ -185,21 +223,16 @@
                     .books-row {
                         flex-direction: column;
                     }
-                }
 
-                .research-interests .ri-items {
-                    display: inline;
-                }
+                    .research-interests .ri-items {
+                        grid-template-columns: minmax(0, 1fr);
+                        gap: 12px;
+                    }
 
-                .research-interests .ri-item {
-                    display: inline-block;
-                    margin-right: 14px;
-                    white-space: nowrap;
-                }
-
-                .research-interests .ri-item i {
-                    margin-right: 4px;
-                    color: #027095;
+                    .research-interests .ri-items > div + div {
+                        border-top: 1px solid #dfe8ec;
+                        padding-top: 12px;
+                    }
                 }
 
                 .pub-controls {
@@ -411,7 +444,6 @@
             .intro-header #head_photo { float: left; width: 88px; height: auto; margin: 0 14px 10px 0; }
             #person_intro #name { font-size: 22px; }
             .contact-links { clear: both; padding-top: 8px; line-height: 1.9; }
-            .research-interests { line-height: 1.8; margin-bottom: 0; }
         }
         @media (max-width: 480px) {
             .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -455,15 +487,6 @@
                     <a href="https://scholar.google.com/citations?user=VNg5rA8AAAAJ&hl=zh-CN"><i class="fab fa-google" aria-hidden="true"></i>GoogleScholar</a>
                     <a href="https://orcid.org/0000-0003-3103-8442"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a>
                 </p>
-				<p class="research-interests"><strong>Research interests:</strong>
-					<span class="ri-items">
-					<span class="ri-item"><i class="fas fa-robot"></i> machine learning</span>
-					<span class="ri-item"><i class="fas fa-bullseye"></i> recommender systems</span>
-					<span class="ri-item"><i class="fas fa-heartbeat"></i> AI for science/health</span>
-					<span class="ri-item"><i class="fas fa-microchip"></i> brain-computer interface</span>
-					<span class="ri-item"><i class="fas fa-brain"></i> brain-inspired AI</span>
-					</span>
-				</p>
             </div>
             </div>
             <div id="clear"></div>
@@ -473,16 +496,18 @@
             <div id="about">
                 <!--h3>About</h3-->
 				<p>
-				Dongsheng Li is currently a principal research manager with Microsoft Research Asia (MSRA), Shanghai, China, leading the <a href="http://ai-ml.cn/">MSRA Shanghai AI/ML Group</a>. 
-				Meanwhile, he is an adjunct professor with School of Computer Science, Fudan University, Shanghai, China.
-				Before joining MSRA Shanghai, he worked as a research staff member (RSM) with IBM Research - China, Shanghai, China. He obtained Ph.D. from School of Computer Science, Fudan University in 2012, and B.E. from Department of Computer Science and Technology, University of Science and Technology of China (USTC) in 2007. 
+                Dongsheng Li is a Principal Research Manager at Microsoft Research Asia (MSRA) in Shanghai, China, where he leads the <a href="http://ai-ml.cn/">MSRA Shanghai AI/ML Group</a>.
+                He also serves as an adjunct professor at Fudan University's School of Computer Science in Shanghai.
+                Before joining MSRA, he was a Research Staff Member (RSM) at the Shanghai office of IBM Research - China.
+                He earned his Ph.D. from Fudan University in 2012 and his B.E. from the University of Science and Technology of China (USTC) in 2007.
 				<!--
 				He also visited University of Colorado Boulder as a visiting scholar from 2010.8 to 2011.2 (supervised by <a href="https://www.cs.colorado.edu/~lv/">Prof. Qin Lv</a> and <a href="http://ecee.colorado.edu/~shangl/">Prof. Li Shang</a>).
 				-->
                 </p>
                 <p>
-                He is a senior member of ACM and IEEE, and has published two books on recommender systems and over 200 papers in prestigious journals (e.g., PNAS, Nature Communications and TPAMI) and conferences (e.g., ICML, NeurIPS and ICLR).
-				His research interests focus on machine learning and its applications in brain science and healthcare. He has received several awards in recent years, including the 2018 IBM Corporate Award, the EACL 2024 Outstanding Paper Award, and the 2023 China Intelligent Computing Technology Innovators Award.
+                His research focuses on machine learning and its applications in brain science and healthcare.
+                He has published two books on recommender systems and more than 200 research papers. His work has appeared in leading journals such as PNAS, Nature Communications, and TPAMI, as well as at major conferences such as ICML, NeurIPS, and ICLR.
+                He is a Senior Member of both ACM and IEEE. His recent honors include the 2018 IBM Corporate Award, the EACL 2024 Outstanding Paper Award, and the 2023 China Intelligent Computing Technology Innovators Award.
 				<!--
 				1) recommender systems, e.g., collaborative filtering, explainability, privacy; 
 				2) machine learning, e.g., graph neural network, reinforcement learning, ensemble learning, domain adaptation/generalization;  
@@ -496,6 +521,52 @@
                 We are <em style="color:red">hiring researchers and interns</em>. Please email me <i class="fas fa-inbox"></i> <a href="mailto:dongsli@microsoft.com">dongsli@microsoft.com</a> if you are interested to join MSRA Shanghai.
 				</p>
 			</div>
+            <section id="research" class="research-interests" aria-labelledby="research-heading">
+                <h3 id="research-heading">Research Interests</h3>
+                <div class="ri-items">
+                    <div>
+                        <h4>Brain-Inspired Intelligence &amp; Brain-Computer Interfaces</h4>
+                        <p>I study how neural mechanisms can inspire more efficient learning algorithms and how foundation models can decode brain activity.</p>
+                        <p>I also explore multimodal BCIs that pair EEG signals with video.</p>
+                        <p class="ri-papers">Representative work:
+                            <a href="https://openreview.net/pdf?id=1rSqVUl7l3">KoPE</a> &middot;
+                            <a href="https://openreview.net/pdf?id=IwjkwtkPGb">SimSort</a> &middot;
+                            <a href="https://openreview.net/pdf?id=Io9yFt7XH7">NeuroLM</a> &middot;
+                            <a href="https://openreview.net/pdf?id=RfsfRn9OFd">EEG2Video</a> &middot;
+                            <a href="https://openreview.net/pdf?id=DGcoJINQ7P">EgoBrain</a>
+                        </p>
+                    </div>
+                    <div>
+                        <h4>Foundation Models &amp; AI Agents</h4>
+                        <p>I investigate how foundation models learn to reason, plan, and use tools to solve complex tasks, with an emphasis on efficiency, generalization, and safety.</p>
+                        <p class="ri-papers">Representative work:
+                            <a href="https://openreview.net/attachment?id=yHdTscY6Ci&amp;name=pdf">HuggingGPT</a> &middot;
+                            <a href="https://arxiv.org/pdf/2304.14979">MLCopilot</a> &middot;
+                            <a href="https://openreview.net/pdf?id=fPBACAbqSN">MInference</a> &middot;
+                            <a href="https://arxiv.org/abs/2606.09426">WeaveBench</a>
+                        </p>
+                    </div>
+                    <div>
+                        <h4>AI for Science &amp; Healthcare</h4>
+                        <p>I develop machine learning methods that combine medical images, clinical text, and molecular data to study disease, improve diagnosis, and identify promising treatments.</p>
+                        <p class="ri-papers">Representative work:
+                            <a href="https://doi.org/10.1038/s41467-026-74175-w">RenalCLIP</a> &middot;
+                            <a href="https://www.nature.com/articles/s41467-024-51980-9.pdf">AI-Powered Drug Pair Discovery</a> &middot;
+                            <a href="https://www.researchgate.net/publication/360493842_Metabolic_characterization_of_hypertrophic_cardiomyopathy_in_human_heart#fullTextFileContent">Metabolic Characterization of Hypertrophic Cardiomyopathy</a>
+                        </p>
+                    </div>
+                    <div>
+                        <h4>Recommender Systems &amp; Personalization</h4>
+                        <p>I study the foundations of personalized recommendation, from matrix approximation and graph signal processing to generative recommendation and human-centered AI agents.</p>
+                        <p class="ri-papers">Representative work:
+                            <a href="papers/GCN_cikm21.pdf">GF-CF</a> &middot;
+                            <a href="papers/mrma_nips17.pdf">Mixture-Rank Matrix Approximation</a> &middot;
+                            <a href="papers/sma_icml16.pdf">Low-Rank Matrix Approximation with Stability</a> &middot;
+                            <a href="https://arxiv.org/abs/2308.09904">RAH</a>
+                        </p>
+                    </div>
+                </div>
+            </section>
 			<h3 class="books-heading" id="books">Books</h3>
 			<div class="books-row">
 				<div class="book">
