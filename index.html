@@ -354,11 +354,12 @@
                 .pub-resources {
                     display: inline-flex;
                     flex-wrap: wrap;
-                    gap: 12px;
+                    gap: 4px 12px;
                     margin-left: 12px;
                     font-size: 13px;
                     font-weight: 600;
                 }
+                .pub-resources a { white-space: nowrap; }
                 .pub-resources button {
                     padding: 0;
                     background: none;
@@ -387,6 +388,27 @@
                     font-weight: 700;
                 }
 
+                #pub-pager:not([hidden]) {
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 0 14px;
+                    border-top: 1px solid #e6ebee;
+                    font-size: 13px;
+                    overflow-anchor: none;
+                }
+                #pub-pager button {
+                    min-height: 44px;
+                    padding: 0;
+                    border: 0;
+                    background: transparent;
+                    color: #075b80;
+                    cursor: pointer;
+                }
+                #pub-pager button:hover { text-decoration: underline; }
+                #pub-more { font-weight: 600; }
+                #pub-pager a { margin-left: auto; padding: 10px; }
+
                 .site-footer {
                     border-top: 1px solid #e6e6e6;
                     margin-top: 24px;
@@ -396,6 +418,7 @@
                 }
 
                 .tab button:focus,
+                #pub-pager button:focus-visible,
                 .pub-controls select:focus,
                 .pub-controls input:focus,
                 .pub-controls button:focus,
@@ -450,7 +473,7 @@
             .site-header { position: static; }
             #main-nav { justify-content: space-between; column-gap: 6px; }
             #main-nav .main-nav-link { min-height: 44px; font-size: 13px; }
-            #publication .tabcontent:not(#selected) .pub-resources { display: flex; margin: 4px 0 0; }
+            #publication .pub-resources { display: flex; margin: 4px 0 0; }
         }
         @media (max-width: 560px) {
             .intro-header { display: flow-root; }
@@ -737,7 +760,11 @@
                         <br>The Forty-third International Conference on Machine Learning <span>(ICML)</span>. 2026
                         <br />
                     </li>
-                    <li data-selected="1" data-summary="KoPE introduces phase synchronization into vision transformers, drawing inspiration from rhythmic activity in the brain. In experiments, the models learned visual structure with **less training data and fewer parameters**.">
+                    <li data-selected="1"
+                        data-pdf="https://arxiv.org/pdf/2604.07904"
+                        data-code="https://github.com/microsoft/Neuro-inspired_Phase_Encoding"
+                        data-poster="https://icml.cc/media/PosterPDFs/ICML%202026/66642.png"
+                        data-summary="KoPE introduces phase synchronization into vision transformers, drawing inspiration from rhythmic activity in the brain. In experiments, the models learned visual structure with **less training data and fewer parameters**.">
                         <a href="https://openreview.net/pdf?id=1rSqVUl7l3">
 						Kuramoto Oscillatory Phase Encoding: Neuro-inspired Synchronization for Improved Learning Efficiency
 					</a>
@@ -899,7 +926,12 @@
                         <br>The Thirty-ninth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2025
                         <br />
                     </li>
-                    <li data-selected="3" data-summary="SimSort learns from simulated electrode recordings to identify which spikes come from the same neuron. It can **sort spikes in real recordings without further training**, even when labeled data are scarce.">
+                    <li data-selected="3"
+                        data-pdf="https://arxiv.org/pdf/2502.03198"
+                        data-code="https://github.com/SimSortTool/SimSort-Tetrode"
+                        data-project="https://simsorttool.github.io/"
+                        data-poster="https://neurips.cc/media/PosterPDFs/NeurIPS%202025/118757.png"
+                        data-summary="SimSort learns from simulated electrode recordings to identify which spikes come from the same neuron. It can **sort spikes in real recordings without further training**, even when labeled data are scarce.">
                         <a href="https://openreview.net/pdf?id=IwjkwtkPGb">
 					SimSort: A Data-Driven Framework for Spike Sorting by Large-Scale Electrophysiology Simulation
 					</a>
@@ -1022,7 +1054,11 @@
                         <br>The Thirteenth International Conference on Learning Representations <span>(ICLR)</span>. 2025
                         <br />
                     </li>
-                    <li data-selected="4" data-code="https://github.com/935963004/NeuroLM" data-summary="NeuroLM converts EEG signals into tokens that a language model can interpret alongside text. Researchers can **switch between EEG analysis tasks by changing the prompt** instead of training a separate model for each task.">
+                    <li data-selected="4"
+                        data-pdf="https://arxiv.org/pdf/2409.00101"
+                        data-code="https://github.com/935963004/NeuroLM"
+                        data-poster="https://iclr.cc/media/PosterPDFs/ICLR%202025/30149.png"
+                        data-summary="NeuroLM converts EEG signals into tokens that a language model can interpret alongside text. Researchers can **switch between EEG analysis tasks by changing the prompt** instead of training a separate model for each task.">
                         <a href="https://openreview.net/pdf?id=Io9yFt7XH7">
 					NeuroLM: A Universal Multi-task Foundation Model for Bridging the Gap between Language and EEG Signals
 					</a>
@@ -1081,7 +1117,12 @@
                         <br>The Thirty-eighth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2024 (Spotlight)
                         <br />
                     </li>
-                    <li data-selected="5" data-summary="EEG2Video learns from EEG recordings of 20 people watching 1,400 video clips. It extends visual decoding beyond still images by **reconstructing motion from brain activity**.">
+                    <li data-selected="5"
+                        data-pdf="https://proceedings.neurips.cc/paper_files/paper/2024/file/84bad835faaf48f24d990072bb5b80ee-Paper-Conference.pdf"
+                        data-code="https://github.com/XuanhaoLiu/EEG2Video"
+                        data-project="https://bcmi.sjtu.edu.cn/home/eeg2video/"
+                        data-poster="https://neurips.cc/media/PosterPDFs/NeurIPS%202024/95156.png"
+                        data-summary="EEG2Video learns from EEG recordings of 20 people watching 1,400 video clips. It extends visual decoding beyond still images by **reconstructing motion from brain activity**.">
                         <a href="https://openreview.net/pdf?id=RfsfRn9OFd">
 					EEG2Video: Towards Decoding Dynamic Visual Perception from EEG Signals
 					</a>
@@ -1134,7 +1175,11 @@
                         <br />
                     </li>
 					<!-- Nature Comm 2024 -->
-                    <li data-selected="6" data-summary="The Bayesian model treats habits as prior beliefs about what to do and updates them in light of the current goal. It explains **how fast habitual responses and flexible planning work together** to guide decisions.">
+                    <li data-selected="6"
+                        data-pdf="https://www.nature.com/articles/s41467-024-48577-7.pdf"
+                        data-code="https://github.com/oist-cnru/The-Bayesian-Behavior-Framework"
+                        data-dataset="https://doi.org/10.5281/zenodo.10987473"
+                        data-summary="The Bayesian model treats habits as prior beliefs about what to do and updates them in light of the current goal. It explains **how fast habitual responses and flexible planning work together** to guide decisions.">
                         <a href="https://www.nature.com/articles/s41467-024-48577-7">
 					Synergizing habits and goals with variational Bayes 
 					</a>
@@ -1278,7 +1323,12 @@
                         <br>The Thirty-seventh Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2023
                         <br />
                     </li>
-                    <li data-selected="10" data-code="https://github.com/microsoft/JARVIS/tree/main/hugginggpt" data-project="https://github.com/microsoft/JARVIS" data-summary="HuggingGPT uses ChatGPT to plan subtasks, select specialized Hugging Face models, and combine their outputs. Users can **run multi-step tasks with a single request** without manually connecting the models.">
+                    <li data-selected="10"
+                        data-pdf="https://proceedings.neurips.cc/paper_files/paper/2023/file/77c33e6a367922d003ff102ffb92b658-Paper-Conference.pdf"
+                        data-code="https://github.com/microsoft/JARVIS/tree/main/hugginggpt"
+                        data-project="https://github.com/microsoft/JARVIS"
+                        data-poster="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/69955.png"
+                        data-summary="HuggingGPT uses ChatGPT to plan subtasks, select specialized Hugging Face models, and combine their outputs. Users can **run multi-step tasks with a single request** without manually connecting the models.">
                         <a href="https://openreview.net/attachment?id=yHdTscY6Ci&name=pdf">
 					HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face
 					</a>
@@ -1449,7 +1499,7 @@
                         <br />
                     </li>
 					<!-- KDD 2022 -->
-					<li><a href="/papers/cmmd_kdd22.pdf">
+                    <li><a href="papers/cmmd_kdd22.pdf">
 					CMMD: Cross-Metric Multi-Dimensional Root Cause Analysis</a>
                         <br>Shifu Yan, Caihua Shan, Wenyi Yang, Bixiong Xu, Dongsheng Li, Lili Qiu, Jie Tong, Qi Zhang.
                         <br>The 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining <span>(KDD)</span>. 2022
@@ -1477,14 +1527,14 @@
                         <br />
                     </li>
 					<!-- ICLR 2022 -->
-					<li><a href="http://recmind.cn/papers/vlog_iclr22.pdf">
+                    <li><a href="https://openreview.net/forum?id=pjqqxepwoMy">
 					Variational oracle guiding for reinforcement learning</a>
                         <br>Dongqi Han, Tadashi Kozuno, Xufang Luo, Zhao-Yun Chen, Kenji Doya, Yuqing Yang, Dongsheng Li.
                         <br>The Tenth International Conference on Learning Representations <span>(ICLR)</span>. 2022
                         <br />
                     </li>
 					<!-- ICLR 2022 -->
-					<li><a href="http://recmind.cn/papers/recurd_iclr22.pdf">
+                    <li><a href="https://openreview.net/forum?id=CSfcOznpDY">
 					Recursive Disentanglement Network</a>
                         <br>Yixuan Chen, Yubin Shi, Dongsheng Li, Yujiang Wang, Mingzhi Dong, Yingying Zhao, Robert Dick, Qin Lv, Fan Yang, Li Shang.
                         <br>The Tenth International Conference on Learning Representations <span>(ICLR)</span>. 2022
@@ -1492,68 +1542,68 @@
                     </li>					
 					<!-- WWW 2022 -->
                     <li>
-                        <a href="/papers/cafe_www22.pdf">
+                        <a href="papers/cafe_www22.pdf">
 					Cross-Modal Ambiguity Learning for Multimodal Fake News Detection</a>
                         <br>Yixuan Chen, Dongsheng Li, Peng Zhang, Jie Sui, Qin Lv, Lu Tun and Li Shang.
                         <br>The Web Conference <span>(WWW)</span>. 2022
                         <br />
                     </li>					
 					<!-- AAAI 2022 -->
-					<li><a href="/papers/npcdde_aaai22.pdf">Neural Piecewise-Constant Delay Differential Equations</a>
+                    <li><a href="papers/npcdde_aaai22.pdf">Neural Piecewise-Constant Delay Differential Equations</a>
                         <br>Qunxi Zhu, Yifei Shen, Dongsheng Li, Wei Lin.
                         <br>Thirty-Sixth AAAI Conference on Artificial Intelligence <span>(AAAI)</span>. 2022
                         <br />
                     </li>
 					<!-- AAAI 2022 -->
-					<li><a href="/papers/iib_aaai22.pdf">Invariant Information Bottleneck for Domain Generalization</a>
+                    <li><a href="papers/iib_aaai22.pdf">Invariant Information Bottleneck for Domain Generalization</a>
                         <br>Bo Li, Yifei Shen, Yezhen Wang, Wenzhen Zhu, Colorado J. Reed, Jun Zhang, Dongsheng Li, Kurt Keutzer, Han Zhao.
                         <br>Thirty-Sixth AAAI Conference on Artificial Intelligence <span>(AAAI)</span>. 2022
                         <br />
                     </li>
                     <!-- NeurIPS 2021 -->
-					<li><a href="/papers/yolat_nips21.pdf">Recognizing Vector Graphics without Rasterization</a>
+                    <li><a href="papers/yolat_nips21.pdf">Recognizing Vector Graphics without Rasterization</a>
                         <br>Xinyang Jiang, Lu Liu, Caihua Shan, Yifei Shen, Xuanyi Dong, Dongsheng Li.
                         <br>The 2021 Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2021
                         <br />
                     </li>
                     <!-- NeurIPS 2021 -->
-					<li><a href="/papers/explainer_nips21.pdf">Reinforcement Learning Enhanced Explainer for Graph Neural Networks</a>
+                    <li><a href="papers/explainer_nips21.pdf">Reinforcement Learning Enhanced Explainer for Graph Neural Networks</a>
                         <br>Caihua Shan, Yifei Shen, Yao Zhang, Xiang Li, Dongsheng Li.
                         <br>The 2021 Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2021
                         <br />
                     </li>
 					<!-- ICDM 2021 -->
-					<li><a href="/papers/RTSGAN_icdm21.pdf">Towards Generating Real-World Time Series Data</a>
+                    <li><a href="papers/RTSGAN_icdm21.pdf">Towards Generating Real-World Time Series Data</a>
                         <br>Hengzhi Pei, Kan Ren, Yuqing Yang, Chang Liu, Tao Qin, and Dongsheng Li.
                         <br>The 21st IEEE International Conference on Data Mining <span>(ICDM)</span>. 2021
                         <br />
                     </li>					
 					<!-- ICCV 2021 -->
-					<li><a href="/papers/EOW_iccv21.pdf">Energy-Based Open-World Uncertainty Modeling for Confidence Calibration</a>
+                    <li><a href="papers/EOW_iccv21.pdf">Energy-Based Open-World Uncertainty Modeling for Confidence Calibration</a>
                         <br>Yezhen Wang, Bo Li, Tong Che, Kaiyang Zhou, Ziwei Liu, Dongsheng Li.
                         <br>International Conference on Computer Vision <span>(ICCV)</span>. 2021
                         <br />
                     </li>					
 					<!-- IEEE TMM 2021 -->
-					<li><a href="/papers/mtva_tmm21.pdf">A Reinforcement-Learning-Based Energy-Efficient Framework for Multi-Task Video Analytics Pipeline</a>
+                    <li><a href="papers/mtva_tmm21.pdf">A Reinforcement-Learning-Based Energy-Efficient Framework for Multi-Task Video Analytics Pipeline</a>
                         <br>Yingying Zhao, Mingzhi Dong, Yujiang Wang, Da Feng, Qin Lv, Robert Dick, Dongsheng Li, Tun Lu, Ning Gu, Li Shang.
                         <br> IEEE Transactions on Multimedia <span>(TMM)</span>, 2021
                         <br />
                     </li>
 					<!-- CVPR 2021 -->
-					<li><a href="/papers/lirr_cvpr21.pdf">Learning Invariant Representations and Risks
+                    <li><a href="papers/lirr_cvpr21.pdf">Learning Invariant Representations and Risks
 					for Semi-supervised Domain Adaptation</a>
                         <br> Bo Li, Yezhen Wang, Shanghang Zhang, Dongsheng Li, Trevor Darrell, Kurt Keutzer, Han Zhao.
                         <br> The Conference on Computer Vision and Pattern Recognition <span>(CVPR)</span>, 2021
                         <br />
                     </li>
 					<!-- TSTE 2020 -->
-					<li><a href="/papers/cfd_tste20.pdf">Collaborative Fault Detection for Large-scale Photovoltaic Systems</a>
+                    <li><a href="papers/cfd_tste20.pdf">Collaborative Fault Detection for Large-scale Photovoltaic Systems</a>
                         <br> Yingying Zhao, Dongsheng Li, Tun Lu, Qin Lv, Li Shang, Ning Gu.
                         <br>IEEE Transactions on Sustainable Energy <span>(TSTE)</span>, Volume: 11, Issue: 4, 2020
                         <br />
                     </li>					
-					<li><a href="/papers/had_tste18.pdf">Hierarchical Anomaly Detection and Multimodal Classification in Large-Scale Photovoltaic Systems</a>
+                    <li><a href="papers/had_tste18.pdf">Hierarchical Anomaly Detection and Multimodal Classification in Large-Scale Photovoltaic Systems</a>
                         <br> Yingying Zhao, Qi Liu, Dongsheng Li, Dahai Kang, Qin Lv, Li Shang.
                         <br>IEEE Transactions on Sustainable Energy <span>(TSTE)</span>, Volume: 10, Issue: 3, 2019
                         <br />
@@ -1650,7 +1700,10 @@
                         <br />
                     </li>					
 					<!-- Nature Communications-->
-                    <li data-selected="8" data-summary="A neural network used molecular profiles of triple-negative breast cancer to identify two existing drugs to test together. In preclinical models, the combination **killed cancer cells through pyroptosis and stimulated an antitumor immune response**.">
+                    <li data-selected="8"
+                        data-code="https://github.com/BoshuOuyang/BFregNN-Cox-for-pyroptosis-in-TNBC"
+                        data-dataset="https://www.ebi.ac.uk/pride/archive/projects/PXD053939"
+                        data-summary="A neural network used molecular profiles of triple-negative breast cancer to identify two existing drugs to test together. In preclinical models, the combination **killed cancer cells through pyroptosis and stimulated an antitumor immune response**.">
                         <a href="https://www.nature.com/articles/s41467-024-51980-9.pdf">
 					AI-powered omics-based drug pair discovery for pyroptosis therapy targeting triple-negative breast cancer</a>
                         <br>Boshu Ouyang, Caihua Shan, Shun Shen, Xinnan Dai, Qingwang Chen, Xiaomin Su, Yongbin Cao, Xifeng Qin, Ying He, Siyu Wang, Ruizhe Xu, Ruining Hu, Leming Shi, Tun Lu, Wuli Yang, Shaojun Peng, Jun Zhang, Jianxin Wang, Dongsheng Li & Zhiqing Pang.
@@ -1730,7 +1783,11 @@
                         <br />
                     </li>
 					<!-- Nature Cardio Res-->
-                    <li data-selected="12" data-summary="Researchers measured metabolites and lipids in heart tissue from patients with hypertrophic cardiomyopathy. These profiles revealed **three patient subgroups with distinct patterns of heart function and survival**.">
+                    <li data-selected="12"
+                        data-pdf="papers/hcm_ncr22_final.pdf"
+                        data-code="https://github.com/WenminWang15/HCM_Nat-Cardiovasc-Res"
+                        data-dataset="https://www.ebi.ac.uk/pride/archive/projects/PXD032097"
+                        data-summary="Researchers measured metabolites and lipids in heart tissue from patients with hypertrophic cardiomyopathy. These profiles revealed **three patient subgroups with distinct patterns of heart function and survival**.">
                         <a href="https://www.researchgate.net/publication/360493842_Metabolic_characterization_of_hypertrophic_cardiomyopathy_in_human_heart#fullTextFileContent">
 					Metabolic characterization of hypertrophic cardiomyopathy in human heart</a>
                         <br>Wenmin Wang, Jizheng Wang, Ke Yao, Shuiyun Wang, Meng Nie, Yizi Zhao, Bohong Wang, Huanhuan Pang, Jingjing Xu, Guixin Wu, Minjie Lu, Nan Tang, Chunmei Qi, Hengzhi Pei, Xufang Luo, Dongsheng Li, Tianshu Yang, Qing Sun, Xiang Wei, Yan Li, Dingsheng Jiang, Peng Li, Lei Song, Zeping Hu.
@@ -1738,8 +1795,11 @@
                         <br />
                     </li>
 					<!-- PNAS 2021 -->
-                    <li data-selected="13" data-summary="The study used satellite measurements of nitrogen dioxide to track changes in economic activity during lockdowns. These measurements **outperformed human mobility data** in predicting when COVID-19 case growth would slow.">
-                        <a href="/papers/PNAS21.pdf">Predicting the effect of confinement on the COVID-19 spread using machine learning enriched with satellite air pollution observations.</a>
+                    <li data-selected="13" data-author-format="surname-initials"
+                        data-code="https://github.com/rongwang-fudan/COVID-2019_EEC_Global"
+                        data-dataset="https://github.com/rongwang-fudan/COVID-2019_EEC_Global/tree/master/input"
+                        data-summary="The study used satellite measurements of nitrogen dioxide to track changes in economic activity during lockdowns. These measurements **outperformed human mobility data** in predicting when COVID-19 case growth would slow.">
+                        <a href="papers/PNAS21.pdf">Predicting the effect of confinement on the COVID-19 spread using machine learning enriched with satellite air pollution observations.</a>
                         <br>Xing, X., Xiong, Y., Yang, R., Wang, R., Wang, W., Kan, H., Lu, T., Li, D., Cao, J., Peñuelas, J., Ciais, P., Bauer, N., Boucher, O., Balkanski, Y., Hauglustaine, D., Brasseur, G., Morawska, L., Janssens. I.A., Wang, X., Sardans, J., Wang, Y., Deng, Y., Wang, L., Chen, J., Tang, X., Zhang, R.
                         <br><em style="color:red">Proceedings of the National Academy of Sciences <span>(PNAS)</span></em>. 2021
                         <br />
@@ -1956,53 +2016,56 @@
                         <br>The 16th ACM International Conference on Web Search and Data Mining <span>(WSDM)</span>. 2023
                         <br />
                     </li>
-					<li><a href="/papers/freegem_nips22.pdf">
+                    <li><a href="papers/freegem_nips22.pdf">
 					Parameter-free Dynamic Graph Embedding for Link Prediction</a>
                         <br>Jiahao Liu, Dongsheng Li, Hansu Gu, Tun Lu, Peng Zhang, Ning Gu.
                         <br>The Thirty-sixth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2022
                         <br />
                     </li>
 					<!-- SIGIR 2022 -->
-					<li><a href="/papers/frnet_sigir22.pdf">
+                    <li><a href="papers/frnet_sigir22.pdf">
 					Enhancing CTR Prediction with Context-Aware Feature Representation Learning</a>
                         <br>Fangye Wang, Yingxu Wang, Dongsheng Li, Hansu Gu, Tun Lu, Peng Zhang, Ning Gu.
                         <br>The 45th International ACM SIGIR Conference on Research and Development in Information Retrieval <span>(SIGIR)</span>. 2022
                         <br />
                     </li>					
 					<!-- WWW 2022 -->
-					<li><a href="/papers/mindsim_www22.pdf">
+                    <li><a href="papers/mindsim_www22.pdf">
 					MINDSim: User Simulator for News Recommenders</a>
                         <br>Xufang Luo, Zheng Liu, Shitao Xiao, Xing Xie and Dongsheng Li.
                         <br>The Web Conference <span>(WWW)</span>. 2022
                         <br />
                     </li>					
 					<!-- WWW 2022 -->
-					<li><a href="/papers/r3_www22.pdf">
+                    <li><a href="papers/r3_www22.pdf">
 					Accurate and Explainable Recommendation via Review Rationalization</a>
                         <br>Sicheng Pan, Dongsheng Li, Hansu Gu, Tun Lu, Xufang Luo and Ning Gu.
                         <br>The Web Conference <span>(WWW)</span>. 2022
                         <br />
                     </li>
 					<!-- WWW 2022 -->
-					<li><a href="/papers/fire_www22.pdf">
+                    <li><a href="papers/fire_www22.pdf">
 					FIRE: Fast Incremental Recommendation with Graph Signal Processing</a>
                         <br>Jiafeng Xia, Dongsheng Li, Hansu Gu, Jiahao Liu, Tun Lu and Ning Gu.
                         <br>The Web Conference <span>(WWW)</span>. 2022
                         <br />
                     </li>					
 					<!-- CIKM 2021 -->
-                    <li data-selected="14" data-summary="GF-CF applies a closed-form graph filter to interactions between users and items to generate recommendations. Across three benchmarks, it **rivaled deep learning models without backpropagation**.">
-                        <a href="/papers/GCN_cikm21.pdf">How Powerful is Graph Convolution for Recommendation?</a>
+                    <li data-selected="14"
+                        data-code="https://github.com/yshenaw/GF_CF"
+                        data-dataset="https://github.com/yshenaw/GF_CF/tree/main/data"
+                        data-summary="GF-CF applies a closed-form graph filter to interactions between users and items to generate recommendations. Across three benchmarks, it **rivaled deep learning models without backpropagation**.">
+                        <a href="papers/GCN_cikm21.pdf">How Powerful is Graph Convolution for Recommendation?</a>
                         <br>Yifei Shen, Yongji Wu, Yao Zhang, Caihua Shan, Jun Zhang, B. Khaled Letaief and Dongsheng Li.
                         <br>The 30th ACM International Conference on Information and Knowledge Management <span>(CIKM)</span>. 2021
                         <br />
                     </li>
-					<li><a href="/papers/IGCN_cikm21.pdf">Incremental Graph Convolutional Network for Collaborative Filtering</a>
+                    <li><a href="papers/IGCN_cikm21.pdf">Incremental Graph Convolutional Network for Collaborative Filtering</a>
                         <br>Jiafeng Xia, Dongsheng Li, Hansu Gu, Tun Lu, Peng Zhang and Ning Gu.
                         <br>The 30th ACM International Conference on Information and Knowledge Management <span>(CIKM)</span>. 2021
                         <br />
                     </li>
-					<li><a href="/papers/CoPE_cikm21.pdf">CoPE: Modeling Continuous Propagation and Evolution on Interaction Graph</a>
+                    <li><a href="papers/CoPE_cikm21.pdf">CoPE: Modeling Continuous Propagation and Evolution on Interaction Graph</a>
                         <br>Yao Zhang, Yun Xiong, Dongsheng Li, Caihua Shan, Kan Ren and Yangyong Zhu.
                         <br>The 30th ACM International Conference on Information and Knowledge Management <span>(CIKM)</span>. 2021
                         <br />
@@ -2014,66 +2077,69 @@
                         <br />
                     </li>					
 					<!-- KDD 2021 -->
-					<li><a href="/papers/LSECGNN_kdd21.pdf">Leveraging Tripartite Interaction Information from Live Stream E-Commerce for Improving Product Recommendation</a>
+                    <li><a href="papers/LSECGNN_kdd21.pdf">Leveraging Tripartite Interaction Information from Live Stream E-Commerce for Improving Product Recommendation</a>
                         <br>Sanshi Yu, Zhuoxuan Jiang, Dongdong Chen, Shanshan Feng, Dongsheng Li, Qi Liu, Jinfeng Yi.
                         <br>ACM SIGKDD Conference on Knowledge Discovery and Data Mining <span>(KDD)</span>. 2021
                         <br />
                     </li>					
 					<!-- DASFAA 2021 -->
-					<li><a href="/papers/sans_dasfaa21.pdf">SANS: Setwise Attentional Neural Similarity Method for Few-shot Recommendation</a>
+                    <li><a href="papers/sans_dasfaa21.pdf">SANS: Setwise Attentional Neural Similarity Method for Few-shot Recommendation</a>
                         <br>Zhenghao Zhang, Tun Lu, Dongsheng Li, Peng Zhang, Hansu Gu, Ning Gu.
                         <br>The 26th International Conference on Database Systems for Advanced Applications <span>(DASFAA)</span>, 2021
                         <br />
-						<!--a href="/papers/sans_dasfaa21.pdf"><i class="fa fa-file-text"></i> paper
+                        <!--a href="papers/sans_dasfaa21.pdf"><i class="fa fa-file-text"></i> paper
                         </a-->
                     </li>
 					<!-- TKDD 2021 -->
-					<li><a href="/papers/neuse_tkdd21.pdf">NeuSE: A Neural Snapshot Ensemble Method for Collaborative Filtering</a>
+                    <li><a href="papers/neuse_tkdd21.pdf">NeuSE: A Neural Snapshot Ensemble Method for Collaborative Filtering</a>
                         <br> Dongsheng Li*, Haodong Liu*, Chao Chen, Yingying Zhao, Stephen M. Chu, Bo Yang.
                         <br> ACM Transactions on Knowledge Discovery from Data <span>(TKDD)</span>, Volume 15Issue 6, 2021
                         <br />
-						<!--a href="/papers/neuse_tkdd21.pdf"><i class="fa fa-file-text"></i> paper
+                        <!--a href="papers/neuse_tkdd21.pdf"><i class="fa fa-file-text"></i> paper
                         </a-->
                     </li>
 					<!-- TKDE 2021 -->
-					<li><a href="/papers/s2p_tkde21.pdf">Modeling Dynamic User Preference via Dictionary Learning for Sequential Recommendation</a>
+                    <li><a href="papers/s2p_tkde21.pdf">Modeling Dynamic User Preference via Dictionary Learning for Sequential Recommendation</a>
                         <br> Chao Chen, Dongsheng Li*, Junchi Yan*, Xiaokang Yang.
                         <br> IEEE Transactions on Knowledge and Data Engineering <span>(TKDE)</span>, 10.1109/TKDE.2021.3050407. 2021
                         <br />
                     </li>
 					<!-- AAAI 2021 -->
-					<li><a href="/papers/SGMC_AAAI21.pdf">Scalable and Explainable 1-Bit Matrix Completion via Graph Signal Learning</a>
+                    <li><a href="papers/SGMC_AAAI21.pdf">Scalable and Explainable 1-Bit Matrix Completion via Graph Signal Learning</a>
                         <br> Chao Chen, Dongsheng Li, Junchi Yan, Hanchi Huang, Xiaokang Yang.
                         <br>The Thirty-Fifth AAAI Conference on Artificial Intelligence <span>(AAAI)</span>, 2021
                         <br />
                     </li>
 					<!-- TKDE 2019 -->
-					<li><a href="/papers/mma_tkde19.pdf">Mixture Matrix Approximation for Collaborative Filtering</a>
+                    <li><a href="papers/mma_tkde19.pdf">Mixture Matrix Approximation for Collaborative Filtering</a>
                         <br> Dongsheng Li, Chao Chen, Tun Lu, Stephen M. Chu, Ning Gu.
                         <br> IEEE Transactions on Knowledge and Data Engineering <span>(TKDE)</span>, Volume: 33, Issue: 6, 2021.
                         <br />
                     </li>					
 					<!-- SDM 2019 -->
-					<li><a href="/papers/norma_sdm19.pdf">Collaborative Filtering with Noisy Ratings</a>
+                    <li><a href="papers/norma_sdm19.pdf">Collaborative Filtering with Noisy Ratings</a>
                         <br> Dongsheng Li, Chao Chen, Zhilin Gong, Tun Lu, Stephen M. Chu, Ning Gu.
                         <br> 2019 SIAM International Conference on Data Mining <span>(SDM)</span>, 2019
                         <br />						
                     </li>					
 					<!-- WWW 2018 -->
-					<li><a href="/papers/adaerror_www18.pdf">AdaError: An Adaptive Learning Rate Method for Matrix Approximation-based Collaborative Filtering</a>
+                    <li><a href="papers/adaerror_www18.pdf">AdaError: An Adaptive Learning Rate Method for Matrix Approximation-based Collaborative Filtering</a>
                         <br> Dongsheng Li, Chao Chen, Qin Lv, Hansu Gu, Tun Lu, Li Shang, Ning Gu, Stephen M. Chu.
                         <br> The Web Conference <span>(WWW)</span>, 2018
                         <br />
                     </li>
 					<!-- NeurIPS 2017 -->
-                    <li data-selected="15" data-summary="MRMA combines matrices of different ranks to capture rating patterns that vary in complexity across users and items. It **predicted ratings more accurately than six baselines** on the MovieLens and Netflix datasets.">
-                        <a href="/papers/mrma_nips17.pdf">Mixture-Rank Matrix Approximation for Collaborative Filtering</a>
+                    <li data-selected="15"
+                        data-dataset="https://grouplens.org/datasets/movielens/1m/" data-dataset-label="MovieLens 1M"
+                        data-proceedings="https://proceedings.neurips.cc/paper_files/paper/2017/hash/3dd48ab31d016ffcbf3314df2b3cb9ce-Abstract.html"
+                        data-summary="MRMA combines matrices of different ranks to capture rating patterns that vary in complexity across users and items. It **predicted ratings more accurately than six baselines** on the MovieLens and Netflix datasets.">
+                        <a href="papers/mrma_nips17.pdf">Mixture-Rank Matrix Approximation for Collaborative Filtering</a>
                         <br> Dongsheng Li, Chao Chen, Wei Liu, Tun Lu, Ning Gu, Stephen M. Chu.
                         <br> Advances in Neural Information Processing Systems <span>(NeurIPS)</span>, 2017 
                         <br />
                     </li>
                     <!-- AAAI 17 -->
-					<li><a href="/papers/ermma_aaai17.pdf">ERMMA: Expected Risk Minimization for Matrix Approximation-based Recommender Systems</a>
+                    <li><a href="papers/ermma_aaai17.pdf">ERMMA: Expected Risk Minimization for Matrix Approximation-based Recommender Systems</a>
                         <br> Dongsheng Li, Chao Chen, Qin Lv, Li Shang, Stephen M. Chu, Hongyuan Zha.
                         <br> AAAI Conference on Artificial Intelligence <a href="http://www.aaai.org/Conferences/AAAI/aaai17.php">(AAAI)</a>, 2017
                         <br />
@@ -2084,15 +2150,18 @@
                         <br />
                     </li>
                     <!-- neurocmp 17 -->
-                    <li><a href="/papers/epp_neurocmp17.pdf">
+                    <li><a href="papers/epp_neurocmp17.pdf">
 					Efficient Privacy-preserving Content Recommendation for Online Social Communities</a>
                         <br> Dongsheng Li, Qin Lv, Li Shang, Ning Gu
                         <br> Neurocomputing<a href="http://www.sciencedirect.com/science/journal/09252312"></a>, 2017
                         <br />
                     </li>                    
                     <!-- icml 16 -->
-                    <li data-selected="16" data-summary="A new training objective makes low-rank models less sensitive to small changes in the observed ratings. The resulting models **predicted unseen ratings more accurately** than both individual models and ensembles.">
-                        <a href="/papers/sma_icml16.pdf">Low-Rank
+                    <li data-selected="16"
+                        data-dataset="https://grouplens.org/datasets/movielens/10m/" data-dataset-label="MovieLens 10M"
+                        data-slides="slides/sma_icml16_talk.pdf"
+                        data-summary="A new training objective makes low-rank models less sensitive to small changes in the observed ratings. The resulting models **predicted unseen ratings more accurately** than both individual models and ensembles.">
+                        <a href="papers/sma_icml16.pdf">Low-Rank
 							Matrix Approximation with Stability</a>
                         <br> Dongsheng Li, Chao Chen, Qin Lv, Junchi Yan, Stephen Chu, Li Shang
                         <br> International Conference on Machine Learning <a href="http://icml.cc/2016/">(ICML)</a>, 2016 <a href="https://github.com/ldscc/StableMA"> <i class="fas fa-archive"></i> code
@@ -2100,7 +2169,7 @@
                         <br />                        
                     </li>
                     <!-- ijcai 16 -->
-                    <li><a href="/papers/mpma_ijcai16.pdf">MPMA:
+                    <li><a href="papers/mpma_ijcai16.pdf">MPMA:
 							Mixture Probabilistic Matrix Approximation for Collaborative
 							Filtering</a>
                         <br> Chao Chen*, Dongsheng Li*, Qin Lv, Junchi Yan, Stephen M. Chu, Li Shang
@@ -2108,7 +2177,7 @@
                         <br />
                     </li>
                     <!-- FGCS 16 -->
-                    <li><a href="/papers/ppcf_fgcs16.pdf">An
+                    <li><a href="papers/ppcf_fgcs16.pdf">An
 							Algorithm for Efficient Privacy-preserving Item-based
 							Collaborative Filtering</a>
                         <br> Dongsheng Li, Chao Chen, Qin Lv, Li Shang, Yingying Zhao, Tun Lu, Ning Gu
@@ -2116,7 +2185,7 @@
                         <br />
                     </li>
                     <!-- sigir 15 -->
-                    <li><a href="/papers/wemarec_sigir15.pdf">WEMAREC:
+                    <li><a href="papers/wemarec_sigir15.pdf">WEMAREC:
 							Accurate and Scalable Recommendation through Weighted and
 							Ensemble Matrix Approximation</a>
                         <br> Chao Chen*, Dongsheng Li*, Yingying Zhao, Qin Lv, Li Shang
@@ -2131,13 +2200,13 @@
                         <br />
                     </li>
                     <!-- CIKM 11 -->
-                    <li><a href="/papers/yana_cikm11.pdf">
+                    <li><a href="papers/yana_cikm11.pdf">
                     YANA: An Efficient Privacy-preserving Recommender System for Online Social Communities</a>
                         <br> Dongsheng Li, Qin Lv, Li Shang, Ning Gu
                         <br> International Conference on Information and Knowledge Management <a href="http://www.cikm2011.org/">(CIKM)</a>, 2011
                         <br />
                     </li>
-                    <li><a href="/papers/pistis_waiat11.pdf">
+                    <li><a href="papers/pistis_waiat11.pdf">
                     Pistis: A Privacy-preserving Content Recommender System for Online Social Communities</a>
                         <br> Dongsheng Li, Qin Lv, Huanhuan Xia, Li Shang, Tun Lu, Ning Gu
                         <br> International Conferences on Web Intelligence and Intelligent Agent Technology <a href="http://ieeexplore.ieee.org/xpl/mostRecentIssue.jsp?punumber=6036126">(WI-IAT)</a>, 2011
@@ -2146,7 +2215,12 @@
                 </ul>
 				</div>
 
-                
+                <div id="pub-pager" role="group" aria-label="Publication list controls" hidden>
+                    <button id="pub-more" type="button">Show more</button>
+                    <button id="pub-show-all" type="button">Show all</button>
+                    <button id="pub-less" type="button">Show less</button>
+                    <a href="#top" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+                </div>
             </div>
             <!-- Working Experience -->
             <a name="work"></a>
@@ -2246,7 +2320,12 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-        const MAX_VISIBLE = 10;
+        const INITIAL_VISIBLE = 10;
+        const PAGE_SIZE = 20;
+        const pager = document.getElementById('pub-pager');
+        const moreButton = document.getElementById('pub-more');
+        const showAllButton = document.getElementById('pub-show-all');
+        const lessButton = document.getElementById('pub-less');
         const searchInput = document.getElementById('pub-search');
         const yearFilter = document.getElementById('pub-year-filter');
         const venueFilter = document.getElementById('pub-venue-filter');
@@ -2408,7 +2487,7 @@
             const title = li.querySelector('.pub-title');
             const name = title.textContent.trim().replace(/\s+/g, ' ');
             const authors = li.querySelector('.pub-authors').textContent.trim().replace(/\*/g, '');
-            const names = title.getAttribute('href') === '/papers/PNAS21.pdf'
+            const names = li.dataset.authorFormat === 'surname-initials'
                 ? authors.replace('Janssens. I.A.', 'Janssens, I.A.').split(/,\s+(?=[^,]+,\s*[A-Z]\.)/)
                 : authors.replace(/\.$/, '').split(/,\s*(?:(?:and|&)\s+)?|\s+(?:and|&)\s+/);
             const year = li.dataset.pubYear;
@@ -2427,15 +2506,19 @@
         function addPublicationResources(li, title, venue) {
             const resources = document.createElement('span');
             resources.className = 'pub-resources';
+            const paperTitle = title.textContent.trim().replace(/\s+/g, ' ');
             function addLink(label, url) {
                 if (!url) { return; }
                 const link = document.createElement('a');
                 link.href = url;
                 link.textContent = label;
+                link.setAttribute('aria-label', label + ': ' + paperTitle);
                 resources.appendChild(link);
             }
             const href = title.getAttribute('href') || '';
-            if (/\.pdf(?:$|[?#])|\/pdf[/?]|[?&]name=pdf\b/i.test(href)) {
+            if (li.dataset.pdf) {
+                addLink('PDF', li.dataset.pdf);
+            } else if (/\.pdf(?:$|[?#])|\/pdf[/?]|[?&]name=pdf\b/i.test(href)) {
                 addLink('PDF', href);
             } else if (href.startsWith('https://arxiv.org/abs/')) {
                 addLink('PDF', href.replace('/abs/', '/pdf/'));
@@ -2444,11 +2527,15 @@
             }
             addLink('Code', li.dataset.code);
             addLink('Project', li.dataset.project);
+            addLink(li.dataset.datasetLabel || 'Dataset', li.dataset.dataset);
+            addLink('Slides', li.dataset.slides);
+            addLink('Poster', li.dataset.poster);
+            addLink('Proceedings', li.dataset.proceedings);
             const button = document.createElement('button');
             button.type = 'button';
             button.textContent = 'BibTeX';
             button.setAttribute('aria-expanded', 'false');
-            button.setAttribute('aria-label', 'BibTeX: ' + title.textContent.trim());
+            button.setAttribute('aria-label', 'BibTeX: ' + paperTitle);
             const citation = document.createElement('pre');
             citation.hidden = true;
             button.addEventListener('click', function() {
@@ -2474,7 +2561,7 @@
             const walker = document.createTreeWalker(authors, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
                 const node = walker.currentNode;
-                const pattern = title.getAttribute('href') === '/papers/PNAS21.pdf' ? /\bLi, D\./ : /\bDongsheng\s+Li\b/i;
+                const pattern = li.dataset.authorFormat === 'surname-initials' ? /\bLi, D\./ : /\bDongsheng\s+Li\b/i;
                 const match = pattern.exec(node.data);
                 if (match) {
                     range.setStart(node, match.index);
@@ -2578,8 +2665,6 @@
         lists.forEach(function(ul) {
             const items = Array.from(ul.querySelectorAll('li'));
             ul._allItems = items;
-            ul._expanded = false;
-            ul._matchedCount = items.length;
 
             items.forEach(function(li) {
                 const text = li.innerText || li.textContent;
@@ -2607,23 +2692,6 @@
                 years.add(year);
                 venues.add(venue);
             });
-
-            const toggle = document.createElement('a');
-            toggle.href = '#';
-            toggle.className = 'pub-toggle';
-            toggle.style.display = 'none';
-            toggle.style.marginTop = '8px';
-            toggle.style.cursor = 'pointer';
-            toggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                ul._expanded = !ul._expanded;
-                applyFilters();
-                if (!ul._expanded) {
-                    ul.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-            ul._toggle = toggle;
-            ul.parentNode.insertBefore(toggle, ul.nextSibling);
         });
 
         Array.from(years)
@@ -2658,7 +2726,13 @@
                 result.textContent = '';
                 return;
             }
-            const count = ul._matchedCount;
+            const count = ul._matches.length;
+            const remaining = count - ul._visibleCount;
+            pager.hidden = ul === selectedList || count <= INITIAL_VISIBLE;
+            moreButton.hidden = remaining === 0;
+            moreButton.textContent = 'Show ' + Math.min(PAGE_SIZE, remaining) + ' more';
+            showAllButton.hidden = remaining <= PAGE_SIZE;
+            lessButton.hidden = ul._visibleCount <= INITIAL_VISIBLE;
             const total = ul._allItems.length;
             const selectedYear = yearFilter.value;
             const selectedVenue = venueFilter.value;
@@ -2670,8 +2744,8 @@
             const quantity = ul._visibleCount < count ? ul._visibleCount + ' of ' + count : count;
             const prefix = count ? 'Showing ' + quantity : 'No';
             result.textContent = prefix + venueText + (count === 1 ? ' publication' : ' publications') + yearText + searchLabel + ' in ' + activeCategoryName() + totalLabel;
-            if (ul === selectedList && !count && allList._matchedCount) {
-                const matches = allList._matchedCount;
+            if (ul === selectedList && !count && allList._matches.length) {
+                const matches = allList._matches.length;
                 viewAllButton.textContent = 'View ' + matches + (matches === 1 ? ' result' : ' results') + ' in All';
                 viewAllButton.hidden = false;
             }
@@ -2695,72 +2769,64 @@
             });
         }
 
+        function showItems(ul, limit) {
+            const visibleItems = ul._matches.slice(0, limit);
+            ul._visibleCount = visibleItems.length;
+            ul._allItems.forEach(function(li) { li.style.display = 'none'; });
+            visibleItems.forEach(function(li) { li.style.display = 'list-item'; });
+            if (ul !== selectedList) {
+                updateYearHeaders(ul, visibleItems);
+            }
+        }
+
         function applyFilters() {
             const terms = normalizeSearchText(searchInput.value).split(' ').filter(Boolean);
             const selectedYear = yearFilter.value;
             const selectedVenue = venueFilter.value;
 
             lists.forEach(function(ul) {
-                Array.from(ul.querySelectorAll('.pub-year-heading')).forEach(function(header) {
-                    header.parentNode.removeChild(header);
-                });
-
-                const matched = ul._allItems.filter(function(li) {
+                ul._matches = ul._allItems.filter(function(li) {
                     const textMatch = terms.every(term => li.dataset.pubText.includes(term));
                     const yearMatch = selectedYear === 'all' || li.dataset.pubYear === selectedYear;
                     const venueMatch = selectedVenue === 'all' || li.dataset.pubVenue === selectedVenue;
                     return textMatch && yearMatch && venueMatch;
                 });
-
-                ul._matchedCount = matched.length;
-                ul._allItems.forEach(function(li) { li.style.display = 'none'; });
-
-                const limit = ul === selectedList ? Infinity : MAX_VISIBLE;
-                const visibleCount = ul._expanded ? matched.length : Math.min(limit, matched.length);
-                ul._visibleCount = visibleCount;
-                const visibleItems = matched.slice(0, visibleCount);
-                visibleItems.forEach(function(li) {
-                    li.style.display = 'list-item';
-                });
-                if (ul !== selectedList) {
-                    updateYearHeaders(ul, visibleItems);
-                }
-
-                const toggle = ul._toggle;
-                if (toggle) {
-                    if (matched.length > limit) {
-                        toggle.style.display = 'inline-block';
-                        toggle.textContent = ul._expanded ? 'Show less' : 'Show more (' + (matched.length - limit) + ')';
-                    } else {
-                        toggle.style.display = 'none';
-                    }
-                }
+                showItems(ul, ul === selectedList ? Infinity : INITIAL_VISIBLE);
             });
 
             updateResetVisibility();
             updateResultText();
         }
 
-        function resetExpanded() {
-            lists.forEach(function(ul) {
-                ul._expanded = false;
-            });
+        function showMore(amount) {
+            const ul = activeTabPanel().querySelector('ul');
+            const firstNew = ul._matches[ul._visibleCount];
+            showItems(ul, ul._visibleCount + amount);
+            updateResultText();
+            firstNew.tabIndex = -1;
+            firstNew.focus({ preventScroll: true });
         }
 
+        moreButton.addEventListener('click', () => showMore(PAGE_SIZE));
+        showAllButton.addEventListener('click', () => showMore(Infinity));
+        lessButton.addEventListener('click', function() {
+            showItems(activeTabPanel().querySelector('ul'), INITIAL_VISIBLE);
+            updateResultText();
+            publication.querySelector('.tablinks.active').focus({ preventScroll: true });
+            publication.scrollIntoView({ block: 'start' });
+        });
+
         searchInput.addEventListener('input', function() {
-            resetExpanded();
             trackPublicationAction('search', searchInput.value.trim());
             applyFilters();
         });
 
         yearFilter.addEventListener('change', function() {
-            resetExpanded();
             trackPublicationAction('year', yearFilter.value);
             applyFilters();
         });
 
         venueFilter.addEventListener('change', function() {
-            resetExpanded();
             trackPublicationAction('venue', venueFilter.value);
             applyFilters();
         });
@@ -2774,7 +2840,6 @@
             searchInput.value = '';
             yearFilter.value = 'all';
             venueFilter.value = 'all';
-            resetExpanded();
             trackPublicationAction('reset', 'all');
             applyFilters();
         });
