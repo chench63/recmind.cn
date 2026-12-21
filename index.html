@@ -214,6 +214,68 @@
                     margin-top: 2px;
                 }
 
+                #publication .tabcontent li.pub-entry {
+                    list-style: none;
+                    padding: 13px 0;
+                    line-height: 1.55;
+                    overflow-wrap: anywhere;
+                }
+
+                .pub-entry + .pub-entry { border-top: 1px solid #e6ebee; }
+                #publication .pub-title {
+                    color: #075b80;
+                    font-size: 15px;
+                    font-weight: 600;
+                    line-height: 1.4;
+                }
+                #publication span.pub-title { color: #253740; }
+                #publication a.pub-title:hover { color: #994000; }
+                .pub-authors { margin: 3px 0; color: #53626b; font-size: 14px; }
+                .pub-authors strong { color: #192d38; }
+                .pub-meta { display: inline; color: #465660; font-size: 13px; }
+                .pub-meta span:not(:empty), .pub-meta em, #publication .pub-meta a {
+                    font-weight: 700;
+                    font-style: normal;
+                    color: #17536b;
+                }
+                .pub-badge {
+                    display: inline-block;
+                    margin-left: 7px;
+                    padding: 1px 6px;
+                    border-radius: 4px;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #11614e;
+                    background: #e4f4ee;
+                }
+                .pub-badge.award { color: #804a06; background: #fff0ce; }
+                .pub-resources {
+                    display: inline-flex;
+                    flex-wrap: wrap;
+                    gap: 12px;
+                    margin-left: 12px;
+                    font-size: 13px;
+                    font-weight: 600;
+                }
+                .pub-resources button {
+                    padding: 0;
+                    background: none;
+                    border: none;
+                    color: #027095;
+                    font: inherit;
+                }
+                .pub-resources button:hover, .pub-resources button[aria-expanded="true"] {
+                    color: #994000;
+                    text-decoration: underline;
+                }
+                .pub-entry pre {
+                    margin: 8px 0 0;
+                    white-space: pre-wrap;
+                    word-break: normal;
+                    overflow-wrap: anywhere;
+                    user-select: all;
+                }
+
                 .pub-year-heading {
                     list-style: none;
                     margin: 12px 0 4px;
@@ -283,6 +345,16 @@
 		  border: 1px solid #ccc;
 		  border-top: none;
 		}
+
+        @media (max-width: 1060px) {
+            #wrapper { left: 0; right: 0; width: auto; max-width: 900px; margin: auto; }
+            #publication .tab { height: auto; display: flex; flex-wrap: wrap; }
+            #publication .tab button { flex: 1 1 auto; }
+        }
+        @media (max-width: 768px) {
+            #publication .pub-resources { display: flex; margin: 4px 0 0; }
+            #publication .pub-search { min-width: 0; }
+        }
     </style>
 </head>
 
@@ -424,35 +496,35 @@
                         Visualizing the Invisible: Generative Visual Grounding Empowers Universal EEG Understanding in MLLMs
                     </a>
                         <br>Jun-Yu Pan, Enze Zhang, Bao-liang Lu, Wei-Long Zheng, Dongsheng Li, Yansen Wang.
-                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027 (Accepted)
+                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027
                         <br />
                     </li>
                     <li><a href="https://openreview.net/pdf?id=GHdqwWT2Rp">
                         From Static Descriptions to State Dynamics: Multi-Scale Pretraining for EEG Transfer
                     </a>
                         <br>Jun-Yu Pan, Ruicheng Yin, Yansen Wang, Bao-liang Lu, Dongsheng Li, Wei-Long Zheng.
-                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027 (Accepted)
+                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027
                         <br />
                     </li>
                     <li><a href="https://openreview.net/pdf?id=EAhhvhCKgs">
                         Safe at One Loop, Risky at Another: Aligning Safety Across Recurrent Depths in Looped Language Models
                     </a>
                         <br>Yi Wang, Xiuyuan Qi, Dongqi Han, Dongsheng Li, Wenjie Wang.
-                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027 (Accepted)
+                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027
                         <br />
                     </li>
                     <li><a href="https://openreview.net/pdf?id=q4e7geBr2y">
                         Safety Alignment for Agents via Hindsight and Foresight Distillation Tree
                     </a>
                         <br>JianKui Zhou, Mingzhe Han, Dongsheng Li, Hansu Gu, Peng Zhang, Jing Yao, Xiaoyuan Yi, Jiahao Liu, Ning Gu, Zheng Wen, Tun Lu.
-                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027 (Accepted)
+                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027
                         <br />
                     </li>
                     <li><a href="https://openreview.net/pdf?id=PHOgz5cVMs">
                         Historical Self-Repair for Federated Learning with Delayed Detection of Noisy Labels
                     </a>
                         <br>Mingzhe Han, JianKui Zhou, Dongsheng Li, Hansu Gu, Jiahao Liu, Peng Zhang, Ning Gu, Tun Lu.
-                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027 (Accepted)
+                        <br>The Fifteenth International Conference on Learning Representations <span>(ICLR)</span>. 2027
                         <br />
                     </li>
                     <!-- NeurIPS 2026 -->
@@ -483,7 +555,7 @@
 						WeaveBench: A Long-Horizon, Real-World Benchmark for Computer-Use Agents with Hybrid Interfaces
 					</a>
                         <br>Wanli Li, Bowen Zhou, Yunyao Yu, Zhou Xu, Yifan Yang, Dongsheng Li, Caihua Shan.
-                        <br>The 2026 Conference on Empirical Methods in Natural Language Processing <span>(EMNLP)</span>. 2026 (Accepted)
+                        <br>The 2026 Conference on Empirical Methods in Natural Language Processing <span>(EMNLP)</span>. 2026
                         <br />
                     </li>
                     <!-- COLM 2026 -->
@@ -716,7 +788,7 @@
                         <br>The Forty-second International Conference on Machine Learning <span>(ICML)</span>. 2025 
                         <br />
                     </li>
-					<li><a href="https://openreview.net/pdf?id=me6PfbATWM">
+                    <li data-code="https://github.com/microsoft/MInference" data-project="https://aka.ms/MMInference"><a href="https://openreview.net/pdf?id=me6PfbATWM">
 					MMInference: Accelerating Pre-filling for Long-Context Visual Language Models via Modality-Aware Permutation Sparse Attention
 					</a>
                         <br>Yucheng Li, Huiqiang Jiang, Chengruidong Zhang, Qianhui Wu, Xufang Luo, Surin Ahn, Amir H. Abdi, Dongsheng Li, Jianfeng Gao, Yuqing Yang, Lili Qiu.
@@ -748,7 +820,7 @@
                         <br />
                     </li>
 					<!-- NAACL 2025 -->
-					<li><a href="https://openreview.net/pdf?id=B9pxstB1tB">
+                    <li data-code="https://github.com/microsoft/JARVIS/tree/main/easytool"><a href="https://openreview.net/pdf?id=B9pxstB1tB">
 					EASYTOOL: Enhancing LLM-based Agents with Concise Tool Instruction
 					</a>
                         <br>Siyu Yuan, Kaitao Song, Jiangjie Chen, Xu Tan, Yongliang Shen, Kan Ren, Dongsheng Li, Deqing Yang.
@@ -785,7 +857,7 @@
                         <br>The Thirteenth International Conference on Learning Representations <span>(ICLR)</span>. 2025
                         <br />
                     </li>
-					<li><a href="https://openreview.net/pdf?id=Io9yFt7XH7">
+                    <li data-code="https://github.com/935963004/NeuroLM"><a href="https://openreview.net/pdf?id=Io9yFt7XH7">
 					NeuroLM: A Universal Multi-task Foundation Model for Bridging the Gap between Language and EEG Signals
 					</a>
                         <br>Weibang Jiang, Yansen Wang, Bao-liang Lu, Dongsheng Li.
@@ -864,14 +936,14 @@
                         <br>The Thirty-eighth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2024
                         <br />
                     </li>
-					<li><a href="https://openreview.net/pdf?id=fPBACAbqSN">
+                    <li data-code="https://github.com/microsoft/MInference" data-project="https://aka.ms/MInference"><a href="https://openreview.net/pdf?id=fPBACAbqSN">
 					MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention
 					</a>
                         <br>Huiqiang Jiang, YUCHENG LI, Chengruidong Zhang, Qianhui Wu, Xufang Luo, Surin Ahn, Zhenhua Han, Amir H. Abdi, Dongsheng Li, Chin-Yew Lin, Yuqing Yang, Lili Qiu.
                         <br>The Thirty-eighth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2024 (Spotlight)
                         <br />
                     </li>
-					<li><a href="https://openreview.net/pdf?id=bAxUA5r3Ss">
+                    <li data-code="https://github.com/microsoft/JARVIS/tree/main/taskbench"><a href="https://openreview.net/pdf?id=bAxUA5r3Ss">
 					TaskBench: Benchmarking Large Language Models for Task Automation
 					</a>
                         <br>Yongliang Shen, Kaitao Song, Xu Tan, Wenqi Zhang, Kan Ren, Siyu Yuan, Weiming Lu, Dongsheng Li, Yueting Zhuang.
@@ -1037,7 +1109,7 @@
                         <br>The Thirty-seventh Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2023
                         <br />
                     </li>
-					<li><a href="https://openreview.net/attachment?id=yHdTscY6Ci&name=pdf">
+                    <li data-code="https://github.com/microsoft/JARVIS/tree/main/hugginggpt" data-project="https://github.com/microsoft/JARVIS"><a href="https://openreview.net/attachment?id=yHdTscY6Ci&name=pdf">
 					HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face
 					</a>
                         <br>Yongliang Shen, Kaitao Song, Xu Tan, Dongsheng Li, Weiming Lu, Yueting Zhuang.
@@ -1354,7 +1426,7 @@
 					<li><a href="https://openreview.net/forum?id=gC1m98w7cq">
 					MedCUA-Bench: A Screenshot-Only Benchmark for Clinical Computer-Use Agents</a>
                         <br>Jia Yu, Zilong Wang, XINYANG JIANG, Dongsheng Li, Shuo Wang.
-                        <br>Findings of the Association for Computational Linguistics: EMNLP <span>(EMNLP)</span>. 2026 (Accepted)
+                        <br>Findings of the Association for Computational Linguistics: EMNLP <span>(EMNLP)</span>. 2026
                         <br />
                     </li>
 
@@ -1513,14 +1585,14 @@
 				<div id="rs" class="tabcontent" style="display:none">
 				  <ul style="padding-left:10px;">
 					<!-- CIKM 2026 -->
-                    <li><a href="https://arxiv.org/abs/2601.18570">
+                    <li data-code="https://github.com/Mingzhe-Han/RQFedRec"><a href="https://arxiv.org/abs/2601.18570">
 					Dynamic Feature-Embedding Communication via Codebook Distillation for Federated Recommendation
 					</a>
                         <br>Mingzhe Han, Jiahao Liu, Dongsheng Li, Jiankui Zhou, Yaqiong Li, Hansu Gu, Peng Zhang, Ning Gu and Tun Lu.
                         <br>The 35th ACM International Conference on Information and Knowledge Management <span>(CIKM)</span>. 2026
                         <br />
                     </li>
-                    <li><a href="https://arxiv.org/abs/2609.11632">
+                    <li data-code="https://github.com/Mingzhe-Han/FedHUR"><a href="https://arxiv.org/abs/2609.11632">
 					FedHUR: Learning Hierarchical Utility-Guided Client Relations for Personalized Federated Recommendation
 					</a>
                         <br>Mingzhe Han, Jiahao Liu, Dongsheng Li, Jiankui Zhou, Hansu Gu, Peng Zhang, Ning Gu and Tun Lu.
@@ -2130,6 +2202,135 @@
             });
         }
 
+        function publicationCitation(li) {
+            const title = li.querySelector('.pub-title');
+            const name = title.textContent.trim().replace(/\s+/g, ' ');
+            const authors = li.querySelector('.pub-authors').textContent.trim().replace(/\*/g, '');
+            const names = title.getAttribute('href') === '/papers/PNAS21.pdf'
+                ? authors.replace('Janssens. I.A.', 'Janssens, I.A.').split(/,\s+(?=[^,]+,\s*[A-Z]\.)/)
+                : authors.replace(/\.$/, '').split(/,\s*(?:(?:and|&)\s+)?|\s+(?:and|&)\s+/);
+            const year = li.dataset.pubYear;
+            const key = names[0].split(',')[0].split(/\s+/).pop() + year + name.replace(/[^a-z0-9]/gi, '').slice(0, 20);
+            const venue = li.querySelector('.pub-meta').cloneNode(true);
+            venue.querySelectorAll('.pub-badge').forEach(function(badge) { badge.remove(); });
+            const publicationName = venue.textContent.trim().split(/\s*\(?\*|,\s*(?:Vol|Issue|10\.)|[.,]?\s*\b(?:19|20)\d{2}\b\.?$/i)[0];
+            const conference = /conference|symposium|workshop|annual meeting|findings of|advances in neural|acm multimedia|interspeech|ML4H/i.test(publicationName);
+            const escape = value => value.replace(/[&%$#_]/g, '\\$&');
+            return [
+                '@' + (conference ? 'inproceedings' : 'article') + '{' + key + ',',
+                '  title = {{' + escape(name) + '}},',
+                '  author = {' + escape(names.join(' and ')) + '},',
+                '  ' + (conference ? 'booktitle' : 'journal') + ' = {' + escape(publicationName) + '},',
+                '  year = {' + year + '}',
+                '}'
+            ].join('\n');
+        }
+
+        function addPublicationResources(li, title, meta) {
+            const resources = document.createElement('span');
+            resources.className = 'pub-resources';
+            function addLink(label, url) {
+                if (!url) { return; }
+                const link = document.createElement('a');
+                link.href = url;
+                link.textContent = label;
+                resources.appendChild(link);
+            }
+            const href = title.getAttribute('href') || '';
+            if (/\.pdf(?:$|[?#])|\/pdf[/?]|[?&]name=pdf\b/i.test(href)) {
+                addLink('PDF', href);
+            } else if (href.startsWith('https://arxiv.org/abs/')) {
+                addLink('PDF', href.replace('/abs/', '/pdf/'));
+            } else if (href.startsWith('https://openreview.net/forum?id=')) {
+                addLink('PDF', href.replace('/forum?', '/pdf?'));
+            }
+            const existingCode = meta.querySelector('a[href^="https://github.com/"]');
+            addLink('Code', li.dataset.code || existingCode?.href);
+            if (existingCode) { existingCode.remove(); }
+            addLink('Project', li.dataset.project);
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = 'BibTeX';
+            button.setAttribute('aria-expanded', 'false');
+            button.setAttribute('aria-label', 'BibTeX: ' + title.textContent.trim());
+            const citation = document.createElement('pre');
+            citation.hidden = true;
+            button.addEventListener('click', function() {
+                if (!citation.textContent) { citation.textContent = publicationCitation(li); }
+                citation.hidden = !citation.hidden;
+                button.setAttribute('aria-expanded', String(!citation.hidden));
+            });
+            resources.appendChild(button);
+            li.append(resources, citation);
+        }
+
+        function formatPublication(li) {
+            const title = li.firstElementChild;
+            const [authorBreak, venueBreak, endBreak] = li.querySelectorAll('br');
+            if (!title || !authorBreak || !venueBreak || venueBreak.parentNode !== li) { return; }
+
+            const authors = document.createElement('div');
+            authors.className = 'pub-authors';
+            const range = document.createRange();
+            range.setStartAfter(authorBreak);
+            range.setEndBefore(venueBreak);
+            authors.appendChild(range.extractContents());
+            const walker = document.createTreeWalker(authors, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                const pattern = title.getAttribute('href') === '/papers/PNAS21.pdf' ? /\bLi, D\./ : /\bDongsheng\s+Li\b/i;
+                const match = pattern.exec(node.data);
+                if (match) {
+                    range.setStart(node, match.index);
+                    range.setEnd(node, match.index + match[0].length);
+                    range.surroundContents(document.createElement('strong'));
+                    break;
+                }
+            }
+
+            const meta = document.createElement('div');
+            meta.className = 'pub-meta';
+            range.setStartAfter(venueBreak);
+            range.setEnd(li, li.childNodes.length);
+            meta.appendChild(range.extractContents());
+            if (endBreak) { endBreak.remove(); }
+            meta.querySelectorAll('em').forEach(function(label) { label.style.removeProperty('color'); });
+            if (!meta.querySelector('em, span:not(:empty), a:not(:empty)') && meta.firstChild?.nodeType === Node.TEXT_NODE) {
+                const venueName = meta.firstChild;
+                const name = venueName.data.trimEnd().replace(/[.,]?\s*\d{4}$/, '');
+                if (name.trim()) {
+                    range.setStart(venueName, 0);
+                    range.setEnd(venueName, name.length);
+                    range.surroundContents(document.createElement('span'));
+                }
+            }
+            const award = li.querySelector('em');
+            const badges = [];
+            if (award) {
+                badges.push(award.textContent.trim().replace(/^\(|\)$/g, ''));
+                award.remove();
+            }
+            Array.from(meta.childNodes).forEach(function(node) {
+                if (node.nodeType !== Node.TEXT_NODE) { return; }
+                node.data = node.data.replace(/\s*\((spotlight|oral)\)/gi, function(_, label) {
+                    badges.push(label.charAt(0).toUpperCase() + label.slice(1).toLowerCase());
+                    return '';
+                });
+            });
+            badges.forEach(function(label) {
+                const badge = document.createElement('small');
+                badge.className = 'pub-badge';
+                if (label === 'Outstanding Paper') { badge.classList.add('award'); }
+                badge.textContent = label;
+                meta.appendChild(badge);
+            });
+            li.classList.add('pub-entry');
+            title.classList.add('pub-title');
+            authorBreak.replaceWith(authors);
+            venueBreak.replaceWith(meta);
+            addPublicationResources(li, title, meta);
+        }
+
         const sourceItems = Array.from(publication.querySelectorAll('.tabcontent:not(#allpubs) ul li'));
         const allList = publication.querySelector('#allpubs ul');
         if (allList) {
@@ -2161,6 +2362,7 @@
                 li.dataset.pubText = text.toLowerCase().replace(/\s+/g, ' ');
                 li.dataset.pubYear = year;
                 li.dataset.pubVenue = venue;
+                formatPublication(li);
                 years.add(year);
                 venues.add(venue);
             });
