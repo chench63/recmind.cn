@@ -232,6 +232,13 @@
                 #publication a.pub-title:hover { color: #994000; }
                 .pub-authors { margin: 3px 0; color: #53626b; font-size: 14px; }
                 .pub-authors strong { color: #192d38; }
+                .pub-summary {
+                    margin: 6px 0 0;
+                    padding: 0 0 0 10px;
+                    border-left: 2px solid #b5d9d1;
+                    color: #34494d;
+                    font-size: 14px;
+                }
                 .pub-meta { display: inline; color: #465660; font-size: 13px; }
                 .pub-meta span:not(:empty), .pub-meta em, #publication .pub-meta a {
                     font-weight: 700;
@@ -479,15 +486,20 @@
                 </div>
 				<!-- Tab links -->
 				<div class="tab">				  
+                  <button class="tablinks" onclick="openCity(event, 'selected')">Selected</button>
 				  <button class="tablinks" onclick="openCity(event, 'allpubs')">All</button>
 				  <button class="tablinks" onclick="openCity(event, 'ml')">Machine Learning</button>
 				  <button class="tablinks" onclick="openCity(event, 'rs')">Recommender System</button>
 				  <button class="tablinks" onclick="openCity(event, 'hl')">AI for Science / Health</button>
 				</div>
 
-                                <div id="allpubs" class="tabcontent" style="display:block">
-                                    <ul style="padding-left:10px"></ul>
-                                </div>
+                <div id="selected" class="tabcontent" style="display: block">
+                    <ul style="padding-left:10px"></ul>
+                </div>
+
+                <div id="allpubs" class="tabcontent">
+                    <ul style="padding-left:10px"></ul>
+                </div>
 
                 <div id="ml" class="tabcontent">
 				  <ul style="padding-left:10px">
@@ -574,7 +586,8 @@
                         <br>The Forty-third International Conference on Machine Learning <span>(ICML)</span>. 2026
                         <br />
                     </li>
-                    <li><a href="https://openreview.net/pdf?id=1rSqVUl7l3">
+                    <li data-selected="1" data-summary="KoPE uses phase synchronization to help vision transformers learn visual structure with less training data and fewer parameters.">
+                        <a href="https://openreview.net/pdf?id=1rSqVUl7l3">
 						Kuramoto Oscillatory Phase Encoding: Neuro-inspired Synchronization for Improved Learning Efficiency
 					</a>
                         <br>Mingqing Xiao, Yansen Wang, Dongqi Han, Caihua Shan, Dongsheng Li.
@@ -735,7 +748,8 @@
                         <br>The Thirty-ninth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2025
                         <br />
                     </li>
-					<li><a href="https://openreview.net/pdf?id=IwjkwtkPGb">
+                    <li data-selected="3" data-summary="Trained entirely on simulations, SimSort groups spikes in real recordings by the neuron that produced them.">
+                        <a href="https://openreview.net/pdf?id=IwjkwtkPGb">
 					SimSort: A Data-Driven Framework for Spike Sorting by Large-Scale Electrophysiology Simulation
 					</a>
                         <br>Yimu Zhang, Dongqi Han, Yansen Wang, Zhenning Lv, Yu Gu, Dongsheng Li.
@@ -857,7 +871,8 @@
                         <br>The Thirteenth International Conference on Learning Representations <span>(ICLR)</span>. 2025
                         <br />
                     </li>
-                    <li data-code="https://github.com/935963004/NeuroLM"><a href="https://openreview.net/pdf?id=Io9yFt7XH7">
+                    <li data-selected="4" data-code="https://github.com/935963004/NeuroLM" data-summary="NeuroLM turns EEG signals into tokens so a single language model can follow text instructions to analyze brain activity across multiple tasks.">
+                        <a href="https://openreview.net/pdf?id=Io9yFt7XH7">
 					NeuroLM: A Universal Multi-task Foundation Model for Bridging the Gap between Language and EEG Signals
 					</a>
                         <br>Weibang Jiang, Yansen Wang, Bao-liang Lu, Dongsheng Li.
@@ -915,7 +930,8 @@
                         <br>The Thirty-eighth Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2024 (Spotlight)
                         <br />
                     </li>
-					<li><a href="https://openreview.net/pdf?id=RfsfRn9OFd">
+                    <li data-selected="5" data-summary="Using EEG recordings from 20 viewers watching 1,400 clips, EEG2Video learns to reconstruct motion from changes in brain activity.">
+                        <a href="https://openreview.net/pdf?id=RfsfRn9OFd">
 					EEG2Video: Towards Decoding Dynamic Visual Perception from EEG Signals
 					</a>
                         <br>Xuanhao Liu, Yan-Kai Liu, Yansen Wang, Kan Ren, Hanwen Shi, Zilong Wang, Dongsheng Li, Bao-liang Lu, Wei-Long Zheng.
@@ -967,7 +983,8 @@
                         <br />
                     </li>
 					<!-- Nature Comm 2024 -->
-					<li><a href="https://www.nature.com/articles/s41467-024-48577-7">
+                    <li data-selected="6" data-summary="The model treats habits as prior beliefs about what to do and shows how a goal can update those beliefs to guide action.">
+                        <a href="https://www.nature.com/articles/s41467-024-48577-7">
 					Synergizing habits and goals with variational Bayes 
 					</a>
                         <br>Dongqi Han, Kenji Doya, Dongsheng Li, Jun Tani.
@@ -1014,7 +1031,8 @@
                         <br />
                     </li>
 					<!-- EACL 2024 -->
-					<li><a href="https://arxiv.org/pdf/2304.14979">
+                    <li data-selected="7" data-summary="MLCopilot retrieves results from past machine learning experiments and uses a language model to propose solutions for new tasks.">
+                        <a href="https://arxiv.org/pdf/2304.14979">
 					MLCopilot: Unleashing the Power of Large Language Models in Solving Machine Learning Tasks 
 					</a> <em style="color:red">(Outstanding Paper)</em>
                         <br>Lei Zhang, Yuge Zhang, Kan Ren, Dongsheng Li, Yuqing Yang.
@@ -1109,7 +1127,8 @@
                         <br>The Thirty-seventh Conference on Neural Information Processing Systems <span>(NeurIPS)</span>. 2023
                         <br />
                     </li>
-                    <li data-code="https://github.com/microsoft/JARVIS/tree/main/hugginggpt" data-project="https://github.com/microsoft/JARVIS"><a href="https://openreview.net/attachment?id=yHdTscY6Ci&name=pdf">
+                    <li data-selected="10" data-code="https://github.com/microsoft/JARVIS/tree/main/hugginggpt" data-project="https://github.com/microsoft/JARVIS" data-summary="HuggingGPT uses ChatGPT to break a request into tasks, assign them to specialized Hugging Face models, and combine the results.">
+                        <a href="https://openreview.net/attachment?id=yHdTscY6Ci&name=pdf">
 					HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face
 					</a>
                         <br>Yongliang Shen, Kaitao Song, Xu Tan, Dongsheng Li, Weiming Lu, Yueting Zhuang.
@@ -1321,7 +1340,8 @@
                         <br />
                     </li>					
 					<!-- WWW 2022 -->
-					<li><a href="/papers/cafe_www22.pdf">
+                    <li data-selected="11" data-summary="CAFE detects misleading posts by giving more weight to the relationship between text and images when the two tell different stories.">
+                        <a href="/papers/cafe_www22.pdf">
 					Cross-Modal Ambiguity Learning for Multimodal Fake News Detection</a>
                         <br>Yixuan Chen, Dongsheng Li, Peng Zhang, Jie Sui, Qin Lv, Lu Tun and Li Shang.
                         <br>The Web Conference <span>(WWW)</span>. 2022
@@ -1439,7 +1459,8 @@
                     </li>
 
                     <!-- Nature Communications -->
-                    <li><a href="https://doi.org/10.1038/s41467-026-74175-w">
+                    <li data-selected="2" data-summary="RenalCLIP aligns kidney CT scans with clinical text to support ten tasks, including tumor classification and survival prediction.">
+                        <a href="https://doi.org/10.1038/s41467-026-74175-w">
 					A disease-centric vision-language foundation model for precision oncology in kidney cancer</a>
                         <br>Yuhui Tao, Zhongwei Zhao, Zilong Wang, Xufang Luo, Feng Chen, Kang Wang, Chuanfu Wu, Xue Zhang, Shaoting Zhang, Jiaxi Yao, Xingwei Jin, Xinyang Jiang, Yifan Yang, Dongsheng Li, Lili Qiu, Zhiqiang Shao, Jianming Guo, Nengwang Yu, Ying Xiong & Shuo Wang.
                         <br><em style="color:red">Nature Communications</em>. 2026
@@ -1478,7 +1499,8 @@
                         <br />
                     </li>					
 					<!-- Nature Communications-->
-					<li><a href="https://www.nature.com/articles/s41467-024-51980-9.pdf">
+                    <li data-selected="8" data-summary="A neural network identified a drug pair that triggered pyroptosis, an inflammatory form of cell death, in models of triple-negative breast cancer.">
+                        <a href="https://www.nature.com/articles/s41467-024-51980-9.pdf">
 					AI-powered omics-based drug pair discovery for pyroptosis therapy targeting triple-negative breast cancer</a>
                         <br>Boshu Ouyang, Caihua Shan, Shun Shen, Xinnan Dai, Qingwang Chen, Xiaomin Su, Yongbin Cao, Xifeng Qin, Ying He, Siyu Wang, Ruizhe Xu, Ruining Hu, Leming Shi, Tun Lu, Wuli Yang, Shaojun Peng, Jun Zhang, Jianxin Wang, Dongsheng Li & Zhiqing Pang.
                         <br><em style="color:red">Nature Communications</em>. 2024
@@ -1557,14 +1579,16 @@
                         <br />
                     </li>
 					<!-- Nature Cardio Res-->
-					<li><a href="https://www.researchgate.net/publication/360493842_Metabolic_characterization_of_hypertrophic_cardiomyopathy_in_human_heart#fullTextFileContent">
+                    <li data-selected="12" data-summary="Metabolic profiles of heart tissue revealed three subgroups of patients with hypertrophic cardiomyopathy who differed in cardiac function and survival.">
+                        <a href="https://www.researchgate.net/publication/360493842_Metabolic_characterization_of_hypertrophic_cardiomyopathy_in_human_heart#fullTextFileContent">
 					Metabolic characterization of hypertrophic cardiomyopathy in human heart</a>
                         <br>Wenmin Wang, Jizheng Wang, Ke Yao, Shuiyun Wang, Meng Nie, Yizi Zhao, Bohong Wang, Huanhuan Pang, Jingjing Xu, Guixin Wu, Minjie Lu, Nan Tang, Chunmei Qi, Hengzhi Pei, Xufang Luo, Dongsheng Li, Tianshu Yang, Qing Sun, Xiang Wei, Yan Li, Dingsheng Jiang, Peng Li, Lei Song, Zeping Hu.
                         <br><em style="color:red">Nature Cardiovascular Research</em>. 2022
                         <br />
                     </li>
 					<!-- PNAS 2021 -->
-					<li><a href="/papers/PNAS21.pdf">Predicting the effect of confinement on the COVID-19 spread using machine learning enriched with satellite air pollution observations.</a>
+                    <li data-selected="13" data-summary="Satellite measurements of nitrogen dioxide tracked changes in economic activity and helped predict when COVID-19 case growth would slow.">
+                        <a href="/papers/PNAS21.pdf">Predicting the effect of confinement on the COVID-19 spread using machine learning enriched with satellite air pollution observations.</a>
                         <br>Xing, X., Xiong, Y., Yang, R., Wang, R., Wang, W., Kan, H., Lu, T., Li, D., Cao, J., Peñuelas, J., Ciais, P., Bauer, N., Boucher, O., Balkanski, Y., Hauglustaine, D., Brasseur, G., Morawska, L., Janssens. I.A., Wang, X., Sardans, J., Wang, Y., Deng, Y., Wang, L., Chen, J., Tang, X., Zhang, R.
                         <br><em style="color:red">Proceedings of the National Academy of Sciences <span>(PNAS)</span></em>. 2021
                         <br />
@@ -1688,7 +1712,8 @@
                         <br />
                     </li>
 					<!-- IEEE TCCS -->
-					<li><a href="https://arxiv.org/abs/2308.09904">
+                    <li data-selected="9" data-summary="RAH uses language model agents to learn user preferences, critique recommendations, and refine suggestions in response to feedback.">
+                        <a href="https://arxiv.org/abs/2308.09904">
 					RAH! RecSys-Assistant-Human: A Human-Centered Recommendation Framework with LLM Agents
 					</a>
                         <br>Yubo Shu, Haonan Zhang, Hansu Gu, Peng Zhang, Tun Lu, Dongsheng Li, Ning Gu.
@@ -1815,7 +1840,8 @@
                         <br />
                     </li>					
 					<!-- CIKM 2021 -->
-					<li><a href="/papers/GCN_cikm21.pdf">How Powerful is Graph Convolution for Recommendation?</a>
+                    <li data-selected="14" data-summary="Viewing collaborative filtering through the lens of graph signal processing led to GF-CF, which computes recommendations without backpropagation.">
+                        <a href="/papers/GCN_cikm21.pdf">How Powerful is Graph Convolution for Recommendation?</a>
                         <br>Yifei Shen, Yongji Wu, Yao Zhang, Caihua Shan, Jun Zhang, B. Khaled Letaief and Dongsheng Li.
                         <br>The 30th ACM International Conference on Information and Knowledge Management <span>(CIKM)</span>. 2021
                         <br />
@@ -1889,7 +1915,8 @@
                         <br />
                     </li>
 					<!-- NeurIPS 2017 -->
-					<li><a href="/papers/mrma_nips17.pdf">Mixture-Rank Matrix Approximation for Collaborative Filtering</a>
+                    <li data-selected="15" data-summary="MRMA combines models of different ranks to capture patterns that vary in complexity across groups of users and items.">
+                        <a href="/papers/mrma_nips17.pdf">Mixture-Rank Matrix Approximation for Collaborative Filtering</a>
                         <br> Dongsheng Li, Chao Chen, Wei Liu, Tun Lu, Ning Gu, Stephen M. Chu.
                         <br> Advances in Neural Information Processing Systems <span>(NeurIPS)</span>, 2017 
                         <br />
@@ -1913,7 +1940,8 @@
                         <br />
                     </li>                    
                     <!-- icml 16 -->
-                    <li><a href="/papers/sma_icml16.pdf">Low-Rank
+                    <li data-selected="16" data-summary="A new training objective improves predictions of missing ratings by making low-rank models less sensitive to small changes in the training data.">
+                        <a href="/papers/sma_icml16.pdf">Low-Rank
 							Matrix Approximation with Stability</a>
                         <br> Dongsheng Li, Chao Chen, Qin Lv, Junchi Yan, Stephen Chu, Li Shang
                         <br> International Conference on Machine Learning <a href="http://icml.cc/2016/">(ICML)</a>, 2016 <a href="https://github.com/ldscc/StableMA"> <i class="fas fa-archive"></i> code
@@ -1995,7 +2023,7 @@
                 </ul>
             </div>
 			<footer class="site-footer">
-                Last updated: <time datetime="2026-12-18">December 18, 2026</time>. Contact: <a href="mailto:dongsli@microsoft.com">dongsli@microsoft.com</a>
+                Last updated: <time datetime="2026-12-21">December 21, 2026</time>. Contact: <a href="mailto:dongsli@microsoft.com">dongsli@microsoft.com</a>
 			</footer>
         </div>
     </div>
@@ -2179,7 +2207,7 @@
 
         function activeCategoryName() {
             const activeButton = publication.querySelector('.tablinks.active');
-            return activeButton ? activeButton.textContent.trim() : 'this category';
+            return activeButton ? activeButton.dataset.baseLabel : 'this category';
         }
 
         function activeTabPanel() {
@@ -2331,7 +2359,13 @@
             addPublicationResources(li, title, meta);
         }
 
-        const sourceItems = Array.from(publication.querySelectorAll('.tabcontent:not(#allpubs) ul li'));
+        const sourceItems = Array.from(publication.querySelectorAll('.tabcontent:not(#allpubs):not(#selected) ul li'));
+        const selectedList = publication.querySelector('#selected ul');
+        sourceItems
+            .filter(item => item.hasAttribute('data-selected'))
+            .sort((first, second) => first.dataset.selected - second.dataset.selected)
+            .forEach(item => selectedList.appendChild(item.cloneNode(true)));
+
         const allList = publication.querySelector('#allpubs ul');
         if (allList) {
             sourceItems
@@ -2363,6 +2397,13 @@
                 li.dataset.pubYear = year;
                 li.dataset.pubVenue = venue;
                 formatPublication(li);
+                if (ul === selectedList && li.dataset.summary) {
+                    const summary = document.createElement('p');
+                    summary.className = 'pub-summary';
+                    summary.textContent = li.dataset.summary;
+                    li.querySelector('.pub-resources').after(summary);
+                    li.dataset.pubText += ' ' + summary.textContent.toLowerCase();
+                }
                 years.add(year);
                 venues.add(venue);
             });
@@ -2424,7 +2465,8 @@
             const yearText = selectedYear === 'all' ? '' : ' from ' + selectedYear;
             const venueText = selectedVenue === 'all' ? '' : ' ' + selectedVenue;
             const searchLabel = searchText ? ' matching "' + searchText + '"' : '';
-            result.textContent = 'Showing ' + count + venueText + ' papers' + yearText + searchLabel + ' in ' + activeCategoryName() + ' (' + total + ' total)';
+            const totalLabel = count === total ? '' : ' (' + total + ' total)';
+            result.textContent = 'Showing ' + count + venueText + (count === 1 ? ' paper' : ' papers') + yearText + searchLabel + ' in ' + activeCategoryName() + totalLabel;
         }
 
         function updateYearHeaders(ul, visibleItems) {
@@ -2465,7 +2507,8 @@
                 ul._matchedCount = matched.length;
                 ul._allItems.forEach(function(li) { li.style.display = 'none'; });
 
-                const visibleCount = ul._expanded ? matched.length : Math.min(MAX_VISIBLE, matched.length);
+                const limit = ul === selectedList ? Infinity : MAX_VISIBLE;
+                const visibleCount = ul._expanded ? matched.length : Math.min(limit, matched.length);
                 const visibleItems = matched.slice(0, visibleCount);
                 visibleItems.forEach(function(li) {
                     li.style.display = 'list-item';
@@ -2474,9 +2517,9 @@
 
                 const toggle = ul._toggle;
                 if (toggle) {
-                    if (matched.length > MAX_VISIBLE) {
+                    if (matched.length > limit) {
                         toggle.style.display = 'inline-block';
-                        toggle.textContent = ul._expanded ? 'Show less' : 'Show more (' + (matched.length - MAX_VISIBLE) + ')';
+                        toggle.textContent = ul._expanded ? 'Show less' : 'Show more (' + (matched.length - limit) + ')';
                     } else {
                         toggle.style.display = 'none';
                     }
